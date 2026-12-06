@@ -1324,6 +1324,19 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
     }, { passive: true });
   }
 })();
+
+// Registro de cliques de checkout no Clarity (só observa o clique)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.js-checkout');
+  if (!a) return;
+  try {
+    if (typeof window.clarity === 'function') {
+      var texto = (a.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      window.clarity('set', 'botao_checkout', texto);
+      window.clarity('event', 'clique_checkout');
+    }
+  } catch (err) {}
+}, true);
 </script>
 
 </body>
