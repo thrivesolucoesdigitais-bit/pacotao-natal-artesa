@@ -59,6 +59,9 @@ section{padding-block:64px;position:relative}
 .cta-garantia .cg-item{display:inline-flex;align-items:center;gap:5px}
 .cta-garantia .cg-sep{color:var(--dourado);font-weight:800}
 .cta-garantia svg{width:15px;height:15px;flex:none;stroke:var(--salvia-escura);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-respostas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;max-width:52ch}
+.hero-respostas li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.4;color:var(--texto-suave);font-weight:600}
+.hero-respostas .hr-ic{flex:none;font-size:14px;line-height:1.35}
 
 /* ---------- HERO ---------- */
 .hero{background:linear-gradient(180deg,var(--pessego-clara) 0%,var(--perola) 100%);padding-block:0 64px;position:relative;overflow:hidden}
@@ -232,7 +235,7 @@ section{padding-block:64px;position:relative}
 .gal-tabs button{flex:none;font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1.5px solid var(--malva);background:var(--papel);color:var(--ameixa);cursor:pointer;white-space:nowrap}
 .gal-tabs button[aria-selected="true"]{background:var(--ameixa);color:#fff;border-color:var(--ameixa)}
 .gal-palco{position:relative;display:flex;align-items:center;justify-content:center;background:#F3E9EF;border-radius:18px;padding:12px 52px;height:clamp(270px,45dvh,420px);overflow:hidden}
-.gal-palco img{height:100%;max-height:100%;width:auto;max-width:100%;border-radius:14px;border:4px solid #fff;box-shadow:0 12px 28px -12px rgba(48,39,50,.38);object-fit:contain;display:block}
+.gal-palco img{height:100%;max-height:100%;width:auto;max-width:100%;border-radius:14px;border:4px solid #fff;box-shadow:0 12px 28px -12px rgba(48,39,50,.38);object-fit:contain;display:block;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .gal-seta{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ameixa);font-size:22px;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .gal-seta:hover{background:#fff}
 .gal-seta.prev{left:8px}
@@ -436,8 +439,11 @@ footer p{margin-top:6px}
 .vitrine-grid>*{min-width:0}
 .vitrine-chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .vitrine-chips li{margin:0}
-.vitrine-chips button{font:inherit;background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
-.vitrine-chips button:hover{background:var(--malva-clara);border-color:var(--ameixa)}
+.vitrine-chips button{font:inherit;display:inline-flex;align-items:center;gap:6px;background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px -4px rgba(106,65,91,.35);transition:background .15s,border-color .15s,transform .15s}
+.vitrine-chips button:hover{background:var(--malva-clara);border-color:var(--ameixa);transform:translateY(-1px)}
+.vitrine-chips button:focus-visible{outline:3px solid var(--natal);outline-offset:2px}
+.vitrine-chips .chip-ic{color:var(--natal);font-size:12px;line-height:1;transition:transform .15s}
+.vitrine-chips button:hover .chip-ic{transform:translateX(2px)}
 .cta-sec{margin-top:24px}
 .demo-col{min-width:0}
 .demo-tit{text-align:center;font-family:var(--f-titulo);font-weight:600;font-size:22px;color:var(--grafite);margin-bottom:18px;line-height:1.25}
@@ -521,6 +527,9 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
   .hero-sub{margin-top:12px;font-size:15.5px;line-height:1.5}
   .hero .cta{margin-top:18px}
   .cta-garantia{margin-top:10px;justify-content:center;font-size:13px;gap:4px 8px}
+  .hero-respostas{margin-top:10px;gap:5px}
+  .hero-respostas li{font-size:13px;line-height:1.35}
+  .contagem{margin-top:14px}
   .inclui li{flex-direction:column;gap:2px}
   .inclui li span:last-child{text-align:left}
   .barra small{display:none}
@@ -578,6 +587,11 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
         <span class="cg-sep" aria-hidden="true">·</span>
         <span class="cg-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Acesso imediato</span>
       </div>
+      <ul class="hero-respostas" aria-label="Respostas rápidas">
+        <li><span class="hr-ic" aria-hidden="true">🔒</span><span>Não acessa banco, Pix nem cartão: os valores são anotações suas.</span></li>
+        <li><span class="hr-ic" aria-hidden="true">🎁</span><span>Para quem trabalha com encomenda: papelaria, MDF, cestas, festas e brindes.</span></li>
+        <li><span class="hr-ic" aria-hidden="true">📩</span><span>Acesso na hora, pelo e-mail da compra, direto no celular.</span></li>
+      </ul>
       <div class="contagem"><b id="dias">–</b><span id="dias-txt">dias para o Natal</span></div>
     </div>
     <div class="hero-img">
@@ -609,24 +623,23 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
         <span class="eyebrow">Conheça por dentro</span>
         <h2 class="sec-titulo">Este é o aplicativo que vai organizar o seu ateliê o ano inteiro</h2>
         <p class="sec-intro">Cadastro de clientes, pedidos, produção, finanças, simulador de orçamento, tutorial interativo e suporte dentro do próprio app. Tudo na palma da mão, bonito e simples de usar.</p>
-        <ul class="vitrine-chips" aria-label="Toque em uma aba para abrir a foto real dela">
-          <li><button type="button" data-slide="0">Início</button></li>
-          <li><button type="button" data-slide="1">Clientes</button></li>
-          <li><button type="button" data-slide="2">Pedidos</button></li>
-          <li><button type="button" data-slide="4">Produção</button></li>
-          <li><button type="button" data-slide="5">Financeiro</button></li>
-          <li><button type="button" data-slide="7">Orçamento, Tutorial e Suporte</button></li>
+        <ul class="vitrine-chips" aria-label="Toque em uma aba para abrir a demonstração do aplicativo">
+          <li><button type="button" data-slide="1">Pedidos <span class="chip-ic" aria-hidden="true">▸</span></button></li>
+          <li><button type="button" data-slide="3">Orçamento no WhatsApp <span class="chip-ic" aria-hidden="true">▸</span></button></li>
+          <li><button type="button" data-slide="4">Agenda <span class="chip-ic" aria-hidden="true">▸</span></button></li>
+          <li><button type="button" data-slide="5">Financeiro <span class="chip-ic" aria-hidden="true">▸</span></button></li>
+          <li><button type="button" data-slide="6">Clientes <span class="chip-ic" aria-hidden="true">▸</span></button></li>
         </ul>
         <a class="cta js-checkout cta-sec" href="#oferta">Quero o meu aplicativo
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <figure class="print">
-        <button type="button" class="print-btn" id="abrir-galeria" aria-label="Abrir galeria com as 8 telas reais do aplicativo Meu EncomendArt">
-          <img src="img/print-01-inicio.jpg" decoding="async" alt="Tela Início real do aplicativo Meu EncomendArt mostrando pedidos em andamento, entregas da semana, valores a receber e resultado estimado do mês" width="430" height="929">
-          <span class="print-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>Toque para ver as 8 telas reais</span>
+        <button type="button" class="print-btn" id="abrir-galeria" aria-label="Abrir demonstração com as 7 telas reais do aplicativo Meu EncomendArt">
+          <img src="img/app-inicio.webp" decoding="async" alt="Tudo do ateliê numa tela — Pedidos em andamento, entregas da semana, quanto falta receber e o resultado do mês." width="430" height="860">
+          <span class="print-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>Toque para ver as 7 telas reais</span>
         </button>
-        <figcaption>Toque na tela acima para navegar pelas abas reais do Meu EncomendArt</figcaption>
-        <p class="print-sim">* Os nomes de clientes e valores mostrados nos prints são simulações ilustrativas e não são dados reais.</p>
+        <figcaption>Toque na tela acima para navegar pela demonstração do Meu EncomendArt</figcaption>
+        <p class="print-sim">Telas reais do app. Nomes e valores são exemplos.</p>
       </figure>
     </div>
 
@@ -1079,29 +1092,28 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
   <div class="gal-backdrop" id="gal-backdrop"></div>
   <div class="gal-caixa">
     <div class="gal-topo">
-      <span class="gal-cont" id="gal-cont">Tela 1 de 8</span>
+      <span class="gal-cont" id="gal-cont">Tela 1 de 7</span>
       <button type="button" class="gal-fechar" id="gal-fechar" aria-label="Fechar galeria">✕ Fechar</button>
     </div>
-    <div class="gal-tabs" id="gal-tabs" role="tablist" aria-label="Abas reais do aplicativo">
-      <button type="button" role="tab" data-gal-idx="0" aria-selected="true">1. Início</button>
-      <button type="button" role="tab" data-gal-idx="1" aria-selected="false">2. Clientes</button>
-      <button type="button" role="tab" data-gal-idx="2" aria-selected="false">3. Pedidos</button>
-      <button type="button" role="tab" data-gal-idx="3" aria-selected="false">4. Valores</button>
-      <button type="button" role="tab" data-gal-idx="4" aria-selected="false">5. Produção</button>
-      <button type="button" role="tab" data-gal-idx="5" aria-selected="false">6. Financeiro</button>
-      <button type="button" role="tab" data-gal-idx="6" aria-selected="false">7. A receber</button>
-      <button type="button" role="tab" data-gal-idx="7" aria-selected="false">8. Orçamento e Suporte</button>
+    <div class="gal-tabs" id="gal-tabs" role="tablist" aria-label="Demonstração do app">
+      <button type="button" role="tab" data-gal-idx="0" aria-selected="true">Início</button>
+      <button type="button" role="tab" data-gal-idx="1" aria-selected="false">Pedido</button>
+      <button type="button" role="tab" data-gal-idx="2" aria-selected="false">Orçamento</button>
+      <button type="button" role="tab" data-gal-idx="3" aria-selected="false">WhatsApp</button>
+      <button type="button" role="tab" data-gal-idx="4" aria-selected="false">Agenda</button>
+      <button type="button" role="tab" data-gal-idx="5" aria-selected="false">Financeiro</button>
+      <button type="button" role="tab" data-gal-idx="6" aria-selected="false">Clientes</button>
     </div>
     <div class="gal-palco" id="gal-palco">
       <button type="button" class="gal-seta prev" id="gal-prev" aria-label="Tela anterior">‹</button>
-      <img id="gal-img" src="img/print-01-inicio.jpg" alt="Tela real do aplicativo Meu EncomendArt">
+      <img id="gal-img" src="img/app-inicio.webp" width="430" height="860" alt="Tudo do ateliê numa tela — Pedidos em andamento, entregas da semana, quanto falta receber e o resultado do mês.">
       <button type="button" class="gal-seta next" id="gal-next" aria-label="Próxima tela">›</button>
     </div>
     <div class="gal-legenda">
-      <strong id="gal-titulo">1. Tela Início — Visão geral do seu ateliê</strong>
-      <p id="gal-desc">Pedidos em andamento, entregas da semana, quanto falta receber e resultado estimado numa olhada só.</p>
+      <strong id="gal-titulo">Tudo do ateliê numa tela</strong>
+      <p id="gal-desc">Pedidos em andamento, entregas da semana, quanto falta receber e o resultado do mês.</p>
     </div>
-    <p class="gal-sim">* Dados, nomes de clientes e valores exibidos nos prints são apenas simulações ilustrativas.</p>
+    <p class="gal-sim">Telas reais do app. Nomes e valores são exemplos.</p>
     <a class="cta js-checkout gal-cta" href="#oferta">Quero o meu aplicativo · R$ 48,90
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
@@ -1252,16 +1264,15 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
     new IntersectionObserver(([e])=>{ barra.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(heroCta);
   } else barra.classList.add('on');
 
-  /* ---- galeria de telas reais (ordem das abas do app) ---- */
+  /* ---- galeria: demonstração do app ---- */
   const SLIDES = [
-    { src: 'img/print-01-inicio.jpg', title: '1. Tela Início — Visão geral do seu ateliê', desc: 'Pedidos em andamento, entregas da semana, valores a receber e resultado estimado numa olhada só.' },
-    { src: 'img/print-02-clientes.jpg', title: '2. Aba Clientes — Cadastro organizado em A–Z', desc: 'Guarde nome, WhatsApp, próximas entregas e abra o histórico completo de cada cliente com um toque.' },
-    { src: 'img/print-03-pedido.jpg', title: '3. Aba Pedidos — Prazo, tema e WhatsApp num toque', desc: 'Veja data de entrega, tema da encomenda, status da produção e envie aviso no WhatsApp sem procurar conversa.' },
-    { src: 'img/print-04-valores.jpg', title: '4. Detalhes do Pedido — Sinal, saldo e lucro estimado', desc: 'Saiba na hora quanto a cliente já deu de entrada, quanto falta receber na entrega, custos e lucro.' },
-    { src: 'img/print-05-producao.jpg', title: '5. Aba Produção — Agenda por prazo de entrega', desc: 'Os pedidos atrasados aparecem primeiro para você nunca perder um prazo nem deixar cliente esperando.' },
-    { src: 'img/print-06-financeiro.jpg', title: '6. Aba Financeiro — Faturamento, custos e lucro real', desc: 'Acompanhe o resumo do mês com tudo que contratou, recebeu, custos dos materiais e lucro estimado.' },
-    { src: 'img/print-07-receber.jpg', title: '7. Financeiro · A receber — Controle de cobranças', desc: 'Lista clara de quem tem saldo em aberto ou vencido, com botão rápido para registrar o pagamento na hora.' },
-    { src: 'img/print-08-mais.jpg', title: '8. Aba Mais — Orçamentos, Arquivados, Tutorial e Suporte', desc: 'Simulador de orçamento para WhatsApp, pedidos/clientes arquivados, tutorial passo a passo e suporte dentro do app.' }
+    { src: 'img/app-inicio.webp', title: 'Tudo do ateliê numa tela', desc: 'Pedidos em andamento, entregas da semana, quanto falta receber e o resultado do mês.' },
+    { src: 'img/app-pedido.webp', title: 'Cada encomenda organizada', desc: 'Data de entrega, tema, status da produção e se a entrada já foi paga.' },
+    { src: 'img/app-orcamento.webp', title: 'Orçamento em 1 minuto', desc: 'Monte o orçamento e veja o seu custo e o seu lucro (só você vê).' },
+    { src: 'img/app-orcamento-whatsapp.webp', title: 'Envie direto no WhatsApp', desc: 'A mensagem sai pronta para a cliente. Fechou? Vira pedido com um toque.' },
+    { src: 'img/app-agenda.webp', title: 'Agenda de entregas e pagamentos', desc: 'Tudo no calendário, para nenhum prazo escapar.' },
+    { src: 'img/app-financeiro.webp', title: 'Quanto falta receber', desc: 'Contratado, recebido, falta receber e lucro estimado.' },
+    { src: 'img/app-clientes.webp', title: 'Suas clientes', desc: 'Telefone, pedidos e a próxima entrega de cada uma.' }
   ];
   const galModal = document.getElementById('galeria-modal');
   const galImg = document.getElementById('gal-img');
@@ -1316,15 +1327,28 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
     else if(e.key === 'ArrowRight') irSlide(slideAtual + 1);
   });
   const galPalco = document.getElementById('gal-palco');
-  let touchX = null;
+  let touchX = null, justSwiped = false;
   if(galPalco){
     galPalco.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
     galPalco.addEventListener('touchend', e => {
       if(touchX == null) return;
       const dx = e.changedTouches[0].clientX - touchX;
       touchX = null;
-      if(Math.abs(dx) > 40) irSlide(dx > 0 ? slideAtual - 1 : slideAtual + 1);
+      if(Math.abs(dx) > 40){
+        justSwiped = true;
+        setTimeout(() => { justSwiped = false; }, 350);
+        irSlide(dx > 0 ? slideAtual - 1 : slideAtual + 1);
+      }
     }, { passive: true });
+  }
+  if(galImg){
+    galImg.addEventListener('click', e => {
+      if(justSwiped) return;
+      const rect = galImg.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if(rect.width > 0 && x < rect.width / 2) irSlide(slideAtual - 1);
+      else irSlide(slideAtual + 1);
+    });
   }
 })();
 
