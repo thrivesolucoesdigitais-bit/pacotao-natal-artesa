@@ -8,9 +8,9 @@
 <meta name="description" content="Aplicativo Meu EncomendArt + 3 bônus natalinos para a artesã organizar pedidos, prazos, entregas e pagamentos e vender mais neste Natal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
 <style>
-/* Layout: ateliê de dia em clima de Natal — base pérola, faixas pastel (pêssego, malva, sálvia, azul), fio de luzinhas, adesivos ilustrados flutuando; vermelho natalino só no botão de compra */
+/* Layout: ateliê de dia em clima de Natal — base pérola, faixas pastel (pêssego, malva, sálvia, azul), fio de luzinhas; vermelho natalino só no botão de compra */
 :root{
   --ameixa:#6A415B; --grafite:#302732; --texto-suave:#5C4F5E;
   --perola:#FBF6F3; --papel:#FFFFFF;
@@ -22,85 +22,82 @@
   --natal:#C2384A; --natal-hover:#A82E3F;
   --f-titulo:"Fredoka","Nunito Sans",system-ui,sans-serif;
   --f-texto:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mao:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --f-mao:"Fredoka","Nunito Sans",system-ui,sans-serif;
   --sombra:0 18px 40px -22px rgba(106,65,91,.45);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--perola);color:var(--grafite);font-family:var(--f-texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-section,header,footer{max-width:100vw;overflow-x:clip}
+body{margin:0;background:var(--perola);color:var(--grafite);font-family:var(--f-texto);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+section,header,footer{max-width:100%;overflow-x:clip}
 h1,h2,h3{font-family:var(--f-titulo);line-height:1.15;text-wrap:balance;margin:0;font-weight:600;color:var(--ameixa)}
 p{margin:0}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .estreita{max-width:740px}
-section{padding-block:64px;position:relative}
+section{padding-block:48px;position:relative}
 .mao{font-family:var(--f-mao);font-weight:700}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--natal)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 3px rgba(244,204,122,.35)}
-.sec-titulo{font-size:clamp(28px,5vw,40px);margin-top:10px}
-.sec-intro{color:var(--texto-suave);margin-top:12px;max-width:62ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--natal)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 3px rgba(244,204,122,.35);flex:none}
+.sec-titulo{font-size:clamp(26px,5vw,38px);margin-top:8px}
+.sec-intro{color:var(--texto-suave);margin-top:10px;max-width:62ch}
 .centro{text-align:center}
 .centro .sec-intro{margin-inline:auto}
 
 /* ---------- CTA ---------- */
-.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--natal);color:#fff;font-family:var(--f-titulo);font-weight:600;font-size:19px;text-decoration:none;padding:16px 30px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 0 0 5px rgba(242,184,160,.45),0 14px 28px -12px rgba(194,56,74,.75);transition:transform .15s ease,background .15s}
+.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;background:var(--natal);color:#fff;font-family:var(--f-titulo);font-weight:600;font-size:18.5px;line-height:1.2;text-decoration:none;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 0 0 5px rgba(242,184,160,.45),0 14px 28px -12px rgba(194,56,74,.75);transition:transform .15s ease,background .15s}
 .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brilho 3.6s ease-in-out infinite}
 @keyframes brilho{0%,55%{left:-60%}85%,100%{left:130%}}
 .cta:hover{background:var(--natal-hover);transform:translateY(-2px)}
 .cta:active{transform:scale(.98)}
 .cta:focus-visible{outline:3px solid var(--ameixa);outline-offset:4px}
 .cta svg{width:20px;height:20px;flex:none}
-.cta-nota{font-size:14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--texto-suave)}
+.cta-nota{font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--texto-suave)}
 .cta-nota span{display:inline-flex;align-items:center;gap:6px}
 .cta-nota span::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233F5C46' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/contain no-repeat}
-.cta-garantia{font-size:14px;font-weight:700;margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--ameixa)}
+.cta-garantia{font-size:13.5px;font-weight:700;margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;color:var(--ameixa)}
 .cta-garantia .cg-item{display:inline-flex;align-items:center;gap:5px}
 .cta-garantia .cg-sep{color:var(--dourado);font-weight:800}
 .cta-garantia svg{width:15px;height:15px;flex:none;stroke:var(--salvia-escura);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hero-respostas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;max-width:52ch}
-.hero-respostas li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.4;color:var(--texto-suave);font-weight:600}
+.hero-respostas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;max-width:56ch}
+.hero-respostas li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.38;color:var(--texto-suave);font-weight:600}
 .hero-respostas .hr-ic{flex:none;font-size:14px;line-height:1.35}
 
 /* ---------- HERO ---------- */
-.hero{background:linear-gradient(180deg,var(--pessego-clara) 0%,var(--perola) 100%);padding-block:0 64px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(180deg,var(--pessego-clara) 0%,var(--perola) 100%);padding-block:0 36px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(160px 160px at 8% 40%,rgba(244,204,122,.28),transparent 70%),
   radial-gradient(220px 220px at 95% 15%,rgba(216,189,209,.45),transparent 70%),
   radial-gradient(200px 200px at 60% 95%,rgba(175,195,178,.35),transparent 70%)}
-.fio{display:block;width:100%;height:64px;position:relative}
+.fio{display:block;width:100%;height:42px;position:relative}
 .fio .lamp{animation:pisca 2.8s ease-in-out infinite;filter:drop-shadow(0 0 6px currentColor)}
 .fio .lamp:nth-of-type(3n){animation-delay:.9s}
 .fio .lamp:nth-of-type(3n+1){animation-delay:1.8s}
 @keyframes pisca{0%,100%{opacity:1}50%{opacity:.35}}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;position:relative}
-.hero-texto{min-width:0}
-.hero h1{font-size:clamp(34px,6vw,56px);margin-top:14px;font-weight:700;color:var(--grafite)}
-.hero h1 em{font-style:normal;color:var(--natal);position:relative}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q50 1 100 6 T198 4' fill='none' stroke='%23F4CC7A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;z-index:-1}
-.hero-sub{font-size:clamp(17px,2.2vw,19px);margin-top:20px;color:var(--texto-suave);max-width:52ch}
+.hero-texto{min-width:0;max-width:720px;margin:0 auto;position:relative}
+.hero-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px}
+.hero-cont{display:inline-flex;align-items:center;gap:4px;background:var(--papel);color:var(--ameixa);font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--malva-clara);box-shadow:0 6px 14px -8px rgba(106,65,91,.4)}
+.hero-cont b{color:var(--natal);font-weight:800}
+.hero h1{font-size:clamp(28px,5.6vw,48px);margin-top:10px;font-weight:700;color:var(--grafite)}
+.hero h1 em{font-style:normal;color:var(--natal);position:relative;z-index:1}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q50 1 100 6 T198 4' fill='none' stroke='%23F4CC7A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;z-index:-1}
+.hero-sub{font-size:clamp(16px,2.1vw,18.5px);margin-top:12px;color:var(--texto-suave);max-width:56ch}
 .hero-sub strong{color:var(--ameixa)}
-.hero .cta{margin-top:28px}
-.contagem{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px 8px 8px;background:var(--papel);border-radius:999px;box-shadow:var(--sombra);font-weight:600;color:var(--ameixa)}
-.contagem b{font-family:var(--f-titulo);font-size:20px;background:var(--salvia-clara);color:var(--salvia-escura);border-radius:999px;min-width:44px;height:44px;display:grid;place-items:center;padding:0 8px}
-.hero-img{min-width:0;position:relative;max-width:460px;justify-self:center;width:100%}
-.hero-img .principal{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;box-shadow:0 30px 60px -28px rgba(106,65,91,.55);border:6px solid var(--papel)}
-.chip{position:absolute;display:flex;align-items:center;gap:10px;background:var(--papel);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:var(--sombra);font-size:14px;line-height:1.25;color:var(--grafite);animation:flutua 5s ease-in-out infinite;max-width:230px}
-.chip b{display:block;font-size:14.5px}
-.chip small{color:var(--texto-suave);font-size:12.5px}
-.chip i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
-.chip i svg{width:20px;height:20px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.chip.c1{top:9%;left:-12%}.chip.c1 i{background:var(--pessego-clara)}.chip.c1 svg{stroke:#B4583A}
-.chip.c2{top:46%;right:-10%;animation-delay:1.2s}.chip.c2 i{background:var(--salvia-clara)}.chip.c2 svg{stroke:var(--salvia-escura)}
-.chip.c3{bottom:7%;left:-8%;animation-delay:2.4s}.chip.c3 i{background:var(--luz-clara)}.chip.c3 svg{stroke:#8A6427}
+.hero .cta{margin-top:18px}
+.hero-img{min-width:0;position:relative;max-width:380px;margin:20px auto 0;width:100%}
+.hero-img .principal{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 26px 50px -24px rgba(106,65,91,.55);border:5px solid var(--papel)}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:var(--papel);border-radius:16px;padding:9px 12px 9px 9px;box-shadow:var(--sombra);font-size:13.5px;line-height:1.25;color:var(--grafite);animation:flutua 5s ease-in-out infinite;max-width:220px}
+.chip b{display:block;font-size:14px}
+.chip small{color:var(--texto-suave);font-size:12px}
+.chip i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.chip i svg{width:18px;height:18px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chip.c1{top:8%;left:-6%}.chip.c1 i{background:var(--pessego-clara)}.chip.c1 svg{stroke:#B4583A}
+.chip.c2{top:45%;right:-6%;animation-delay:1.2s}.chip.c2 i{background:var(--salvia-clara)}.chip.c2 svg{stroke:var(--salvia-escura)}
+.chip.c3{bottom:7%;left:-4%;animation-delay:2.4s}.chip.c3 i{background:var(--luz-clara)}.chip.c3 svg{stroke:#8A6427}
 .adesivo{position:absolute;background:var(--papel);padding:5px;border-radius:20px;box-shadow:var(--sombra);transition:transform .25s}
 .adesivo img{border-radius:15px}
-.adesivo.boneca{width:26%;left:-7%;bottom:-6%;transform:rotate(-8deg);animation:flutua2 5s ease-in-out infinite}
-.adesivo.novelo{width:24%;right:-6%;top:-4%;transform:rotate(9deg);animation:flutua2 5.5s ease-in-out infinite reverse}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes flutua2{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.estrela{position:absolute;color:var(--luz);animation:pisca 3s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes flutua2{0%,100%{translate:0 0}50%{translate:0 -9px}}
 
 /* ---------- DORES (interativo) ---------- */
 .dores-lista{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -127,84 +124,70 @@ section{padding-block:64px;position:relative}
 .placar .barra-p i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pessego),var(--natal));border-radius:999px;transition:width .4s ease}
 .placar p{font-weight:700;color:var(--ameixa);min-width:0}
 
-.alerta{margin-top:28px;background:var(--natal);color:#fff;border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
-.alerta svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.alerta strong{font-family:var(--f-titulo);font-weight:600;font-size:21px;display:block;line-height:1.25}
-.alerta p{margin-top:6px;opacity:.95}
-.naoebook{margin:24px auto 0;max-width:760px;background:var(--papel);border:2px dashed var(--dourado);border-radius:22px;padding:20px 24px;text-align:center;font-size:17.5px}
-.naoebook b{color:var(--natal);font-family:var(--f-titulo);font-weight:600;font-size:20px;display:block;margin-bottom:4px}
-.recado{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;text-align:left;background:var(--malva-clara);border-radius:16px;padding:14px;margin-bottom:18px}
+.alerta{margin-top:22px;background:var(--natal);color:#fff;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.alerta svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alerta strong{font-family:var(--f-titulo);font-weight:600;font-size:19.5px;display:block;line-height:1.25}
+.alerta p{margin-top:4px;opacity:.95;font-size:16px}
+.recado{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;text-align:left;background:var(--malva-clara);border-radius:16px;padding:14px;margin-bottom:16px}
 .recado img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--papel)}
-.recado p{font-size:14.5px;line-height:1.5;color:var(--grafite);font-style:italic}
-.recado b{display:block;font-style:normal;font-family:var(--f-mao);font-size:22px;color:var(--ameixa);margin-top:2px}
-.lanc{display:inline-block;background:var(--salvia-clara);color:var(--salvia-escura);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:8px}
-.quem-top{display:flex;align-items:center;gap:18px;margin-top:10px}
-.quem-top .sec-titulo{font-size:clamp(24px,4vw,34px)}
-.quem-top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid var(--papel);box-shadow:var(--sombra);flex:none}
-.quem-top h2{margin:0}
-/* virada com personagem */
-.virada{margin-top:40px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
-.virada .rosto{width:150px;height:150px;border-radius:50%;overflow:hidden;border:6px solid var(--papel);box-shadow:var(--sombra);background:var(--malva-clara)}
-.virada .rosto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.balao{background:var(--papel);border-radius:24px;padding:22px 26px;position:relative;box-shadow:var(--sombra)}
-.balao::before{content:"";position:absolute;left:-12px;top:44px;border:12px solid transparent;border-right-color:var(--papel);border-left:0}
-.balao .mao{font-size:36px;color:var(--natal);line-height:1}
-.balao p strong{color:var(--ameixa)}
-.balao p{margin-top:8px;font-size:17.5px}
+.recado p{font-size:14.5px;line-height:1.45;color:var(--grafite);font-style:italic}
+.recado b{display:block;font-style:normal;font-family:var(--f-titulo);font-size:16px;color:var(--ameixa);margin-top:3px}
+.quem-top{display:flex;align-items:center;gap:16px;margin-top:8px}
+.quem-top .sec-titulo{font-size:clamp(22px,4vw,30px);margin-top:0}
+.quem-top img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:4px solid var(--papel);box-shadow:var(--sombra);flex:none}
 
-/* ---------- DESEJOS ---------- */
-.desejos{background:var(--luz-clara)}
-.des-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
-.desejo{background:var(--papel);border-radius:24px;padding:28px 24px;min-width:0;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sombra);transition:transform .25s}
-.desejo:hover{transform:translateY(-4px) rotate(-.5deg)}
-.desejo .num{font-family:var(--f-mao);font-size:34px;line-height:1;color:var(--dourado)}
-.desejo h3{font-size:23px;color:var(--grafite)}
-.desejo p{color:var(--texto-suave);font-size:16px}
-.desejo .como{margin-top:auto;padding-top:12px;border-top:2px dashed var(--malva-clara);font-size:15px;color:var(--ameixa);font-weight:600}
+/* ---------- O QUE MUDA NO SEU ATELIÊ (bloco 4) ---------- */
+.mudanca{background:var(--luz-clara)}
+.mudanca .centro .sec-titulo{margin-top:6px}
+.mudanca-foto{max-width:380px;margin:22px auto 0}
+.des-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.desejo{background:var(--papel);border-radius:20px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sombra)}
+.desejo h3{font-size:20px;color:var(--grafite)}
+.desejo p{color:var(--texto-suave);font-size:16px;line-height:1.45}
+.des-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.des-ic svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.desejo:nth-child(1) .des-ic{background:var(--salvia-clara)}.desejo:nth-child(1) .des-ic svg{stroke:var(--salvia-escura)}
+.desejo:nth-child(2) .des-ic{background:#FCE3E5}.desejo:nth-child(2) .des-ic svg{stroke:var(--natal)}
+.desejo:nth-child(3) .des-ic{background:var(--luz-clara)}.desejo:nth-child(3) .des-ic svg{stroke:#8A6427}
+.perfis-linha{margin-top:20px;background:var(--papel);border:2px dashed var(--malva);border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.5;color:var(--grafite);box-shadow:var(--sombra)}
+.perfis-linha strong{color:var(--ameixa)}
+.detalhe-bloco{margin-top:16px;background:var(--papel);border:1.5px solid var(--malva);border-radius:18px;padding:4px 18px}
+.detalhe-bloco summary{min-height:48px;display:flex;align-items:center;font-size:17px;color:var(--ameixa)}
+.detalhe-corpo{padding:6px 0 18px}
+.naoebook-nota{margin-top:16px;background:var(--malva-clara);border-radius:14px;padding:12px 14px;font-size:15.5px;color:var(--grafite)}
+.naoebook-nota strong{color:var(--ameixa)}
 
-/* ---------- PÚBLICOS ---------- */
-.publicos{background:var(--malva-clara)}
-.pub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
-.pub{background:var(--papel);border-radius:24px;padding:28px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.pub-tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-.pub:nth-child(1) .pub-tag{background:var(--luz-clara);color:#7A5520}
-.pub:nth-child(2) .pub-tag{background:var(--salvia-clara);color:var(--salvia-escura)}
-.pub:nth-child(3) .pub-tag{background:var(--pessego-clara);color:#8A3F22}
-.pub h3{font-size:23px;color:var(--grafite)}
-.pub p{color:var(--texto-suave)}
-.pub ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
-.pub li{padding-left:28px;position:relative}
-.pub li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' fill='none' stroke='%23C2384A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5l4 4 9-9'/%3E%3C/svg%3E") no-repeat}
-.nichos-tit{margin-top:36px;font-weight:800;color:var(--ameixa);text-align:center}
-.faixa{margin-top:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* ---------- NICHOS ---------- */
+.nichos-tit{margin-top:0;font-weight:800;color:var(--ameixa);text-align:center;font-size:16px;padding-inline:16px}
+.faixa{margin-top:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .faixa-trilho{display:flex;gap:10px;width:max-content;animation:desliza 32s linear infinite}
 .faixa:hover .faixa-trilho{animation-play-state:paused}
-.faixa span{background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.faixa span{background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:700;font-size:14.5px;padding:7px 14px;border-radius:999px;white-space:nowrap}
 .faixa span:nth-child(3n+1){background:var(--pessego-clara);border-color:var(--pessego)}
 .faixa span:nth-child(3n+2){background:var(--salvia-clara);border-color:var(--salvia)}
 @keyframes desliza{to{transform:translateX(-50%)}}
 
-/* ---------- APP + DEMO ---------- */
-.app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:32px}
-.app-grid>*{min-width:0}
-.recursos{list-style:none;padding:0;margin:0;display:grid;gap:18px}
-.recursos li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
-.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+/* ---------- FUNÇÕES DO APP (dentro de details) ---------- */
+.recursos{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.recursos li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
 .recursos li:nth-child(1) .ico{background:var(--pessego-clara)}
 .recursos li:nth-child(2) .ico{background:var(--azul-clara)}
 .recursos li:nth-child(3) .ico{background:var(--salvia-clara)}
 .recursos li:nth-child(4) .ico{background:var(--luz-clara)}
-.ico svg{width:24px;height:24px;stroke:var(--ameixa);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.recursos strong{font-family:var(--f-titulo);font-weight:600;font-size:18px;display:block;color:var(--grafite)}
-.recursos span{color:var(--texto-suave);font-size:15.5px}
-.status-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.status-chips i{font-style:normal;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px}
+.recursos li:nth-child(5) .ico{background:var(--malva-clara)}
+.ico svg{width:22px;height:22px;stroke:var(--ameixa);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recursos strong{font-family:var(--f-titulo);font-weight:600;font-size:17px;display:block;color:var(--grafite)}
+.recursos span{color:var(--texto-suave);font-size:15.5px;line-height:1.45}
+.status-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.status-chips i{font-style:normal;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px}
 .status-chips .s1{background:var(--azul-clara);color:#4D5F80}
 .status-chips .s2{background:var(--malva-clara);color:var(--ameixa)}
 .status-chips .s3{background:var(--luz-clara);color:#7A5520}
 .status-chips .s4{background:#FCE3E5;color:var(--natal)}
 .status-chips .s5{background:var(--salvia-clara);color:var(--salvia-escura)}
-.processo{margin-top:24px;font-family:var(--f-titulo);font-weight:600;font-size:20px;color:var(--ameixa);line-height:1.35;padding-left:16px;border-left:4px solid var(--luz)}
+
+/* ---------- VITRINE & GALERIA ---------- */
 .print{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
 .print-hint{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:7px 15px;border-radius:999px;background:var(--natal);color:#fff;font-family:var(--f-titulo);font-size:14.5px;font-weight:600;box-shadow:0 10px 22px -8px rgba(194,56,74,.65);animation:aponta 1.5s ease-in-out infinite}
 .print-hint svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -216,15 +199,15 @@ section{padding-block:64px;position:relative}
 .print-btn img{width:100%;border-radius:18px;display:block}
 .print-tag{position:static;transform:none;margin:10px auto 4px;display:inline-flex;align-items:center;gap:6px;background:rgba(48,39,50,.92);color:#fff;font-size:13px;font-weight:800;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22);border:1.5px solid rgba(244,204,122,.7)}
 .print-tag svg{width:15px;height:15px;stroke:var(--luz);fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.print figcaption{text-align:center;font-size:14px;color:var(--texto-suave);margin-top:12px;font-weight:700}
+.print figcaption{text-align:center;font-size:14px;color:var(--texto-suave);margin-top:10px;font-weight:700}
 .print-sim{text-align:center;font-size:12px;color:var(--texto-suave);margin-top:4px;opacity:.9}
-.vitrine-resumo{margin-top:34px;background:var(--papel);border:2px dashed var(--dourado);border-radius:24px;padding:22px 26px;box-shadow:var(--sombra);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.vitrine-resumo p{font-size:17px;color:var(--grafite);font-weight:700;margin:0;flex:1;min-width:240px}
-.vitrine-resumo strong{font-family:var(--f-titulo);font-size:20px;color:var(--ameixa);display:block;margin-bottom:2px}
+.vitrine-resumo{margin-top:26px;background:var(--papel);border:2px dashed var(--dourado);border-radius:22px;padding:18px 22px;box-shadow:var(--sombra);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.vitrine-resumo p{font-size:16.5px;color:var(--grafite);font-weight:700;margin:0;flex:1;min-width:220px}
+.vitrine-resumo strong{font-family:var(--f-titulo);font-size:19px;color:var(--ameixa);display:block;margin-bottom:2px}
 .vitrine-resumo .cta{flex:none}
-.dores-cta{margin-top:20px;background:linear-gradient(135deg,var(--pessego-clara),#FFF7F5);border:2px dashed var(--natal);border-radius:22px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--sombra)}
+.dores-cta{margin-top:18px;background:linear-gradient(135deg,var(--pessego-clara),#FFF7F5);border:2px dashed var(--natal);border-radius:20px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--sombra)}
 .dores-cta[hidden]{display:none !important}
-.dores-cta h3{font-size:22px;color:var(--natal);margin:0}
+.dores-cta h3{font-size:21px;color:var(--natal);margin:0}
 .dores-cta p{color:var(--grafite);font-size:15.5px;margin-top:4px}
 .gal-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
 .gal-modal[hidden]{display:none !important}
@@ -249,158 +232,79 @@ section{padding-block:64px;position:relative}
 .gal-legenda p{font-size:14px;color:var(--texto-suave);margin-top:4px}
 .gal-sim{text-align:center;font-size:12px;color:var(--texto-suave);background:var(--papel);border-radius:10px;padding:6px 10px;border:1px solid var(--malva-clara)}
 .gal-cta{width:100%;font-size:17px;padding:14px 20px}
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:64px;background:var(--malva-clara);border-radius:32px;padding:40px}
-.demo-grid>*{min-width:0}
-.demo-texto h3{font-size:clamp(24px,3.6vw,32px);margin-top:10px;color:var(--grafite)}
-.demo-texto p{color:var(--texto-suave);margin-top:12px}
-.celular{width:100%;max-width:340px;margin:0 auto;background:var(--grafite);border-radius:44px;padding:12px;box-shadow:0 40px 70px -30px rgba(48,39,50,.6);position:relative}
-.celular::before{content:"";position:absolute;top:22px;left:50%;width:80px;height:20px;margin-left:-40px;background:var(--grafite);border-radius:999px;z-index:2}
-.tela{background:linear-gradient(180deg,var(--malva-clara),var(--perola) 40%);border-radius:34px;padding:52px 16px 18px;min-height:520px;display:flex;flex-direction:column;gap:12px}
-.tela-top{display:flex;justify-content:space-between;align-items:center}
-.tela-top b{font-family:var(--f-titulo);color:var(--ameixa);font-size:16px;white-space:nowrap}
-.tela-top span{font-size:12px;font-weight:800;background:var(--grafite);color:var(--perola);padding:3px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
-.pedido{background:var(--papel);border-radius:20px;padding:16px;box-shadow:0 10px 24px -16px rgba(106,65,91,.5)}
-.pedido-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1.5px dashed var(--malva);padding-bottom:10px}
-.pedido-h b{font-family:var(--f-titulo);font-size:17px;color:var(--grafite)}
-.pedido-h small{color:var(--texto-suave);font-variant-numeric:tabular-nums}
-.pedido dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
-.pedido dt{color:var(--texto-suave)}
-.pedido dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.pedido dd.falta{color:var(--natal);transition:color .3s}
-.pedido dd.falta.zerou{color:var(--salvia-escura)}
-.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
-.etapas span{font-size:11.5px;font-weight:800;text-align:center;padding:6px 2px;border-radius:8px;background:var(--malva-clara);color:var(--texto-suave);transition:background .3s,color .3s}
-.etapas span.feito{background:var(--salvia-clara);color:var(--salvia-escura)}
-.etapas span.atual{background:var(--luz);color:var(--grafite)}
-.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.acoes button{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:14px;padding:12px 8px;cursor:pointer;transition:transform .12s,background .2s}
-.acoes button:active{transform:scale(.96)}
-.acoes button:focus-visible{outline:3px solid var(--ameixa);outline-offset:2px}
-#bt-status{background:var(--ameixa);color:#fff}
-#bt-pagar{background:var(--salvia);color:var(--grafite)}
-#bt-pagar:disabled{opacity:.5;cursor:default}
-.notif{background:var(--luz-clara);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#6B4C1E;min-height:42px;display:flex;align-items:center;gap:8px}
-.notif::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dourado)}
-.demo-dica{text-align:center;font-family:var(--f-mao);font-size:24px;color:var(--ameixa);margin-top:14px}
 
-/* ---------- BÔNUS ---------- */
-.bonus{background:var(--salvia-clara)}
-.bonus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
-.presente{background:var(--papel);border-radius:24px;padding:26px 24px;min-width:0;position:relative;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:10px}
-.presente .fita{position:absolute;top:-12px;left:24px;background:var(--natal);color:#fff;font-family:var(--f-mao);font-size:22px;line-height:1;padding:6px 14px 8px;border-radius:10px;transform:rotate(-3deg)}
-.presente .thumb{width:96px;height:96px;border-radius:20px;background:var(--perola);display:grid;place-items:center;overflow:hidden;margin-top:10px;transition:transform .3s}
-.presente:hover .thumb{transform:rotate(-6deg) scale(1.06)}
-.presente .thumb img{width:100%;height:100%;object-fit:cover}
-.presente h3{font-size:21px;color:var(--grafite)}
-.presente p{color:var(--texto-suave);font-size:15.5px}
-.livro{margin-top:28px;background:var(--papel);border-radius:28px;padding:32px;box-shadow:var(--sombra);border:2px dashed var(--salvia)}
-.livro-cab{max-width:62ch}
-.fita-mini{display:inline-block;background:var(--natal);color:#fff;font-family:var(--f-mao);font-size:22px;line-height:1;padding:6px 14px 8px;border-radius:10px;transform:rotate(-2deg)}
-.livro-cab h3{font-size:clamp(22px,3.4vw,28px);color:var(--grafite);margin-top:14px}
-.livro-cab p{color:var(--texto-suave);margin-top:10px}
-.livro-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
-.livro-grid>*{min-width:0}
-.livro-sub{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--salvia-escura);margin-bottom:10px}
-.livro ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.livro li{padding-left:28px;position:relative;color:var(--texto-suave);font-size:15.5px;line-height:1.5}
-.livro li b{color:var(--grafite)}
-.livro li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' fill='none' stroke='%23C2384A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5l4 4 9-9'/%3E%3C/svg%3E") no-repeat}
-.desejo-tit{display:block;color:var(--natal)}
-.para-sempre{margin:28px auto 0;display:table;background:var(--papel);color:var(--salvia-escura);font-weight:800;padding:10px 20px;border-radius:999px;text-align:center}
+/* ---------- BÔNUS POR DENTRO (details na oferta) ---------- */
+.bonus-mini-grid{display:grid;gap:14px}
+.bonus-item{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;background:var(--salvia-clara);border-radius:16px;padding:14px}
+.bonus-item .thumb{width:64px;height:64px;border-radius:14px;background:var(--papel);display:grid;place-items:center;overflow:hidden;flex:none}
+.bonus-item .thumb img{width:100%;height:100%;object-fit:cover}
+.bonus-item h3{font-size:17.5px;color:var(--grafite)}
+.bonus-item p{font-size:15px;color:var(--texto-suave);margin-top:4px;line-height:1.45}
+.livro-mini{margin-top:14px;background:var(--perola);border:1.5px dashed var(--salvia);border-radius:16px;padding:16px}
+.livro-mini p{font-size:15px;color:var(--texto-suave);margin-bottom:10px}
+.livro-sub{font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--salvia-escura);margin:10px 0 6px}
+.livro-mini ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.livro-mini li{padding-left:22px;position:relative;color:var(--texto-suave);font-size:14.5px;line-height:1.45}
+.livro-mini li b{color:var(--grafite)}
+.livro-mini li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' fill='none' stroke='%23C2384A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5l4 4 9-9'/%3E%3C/svg%3E") no-repeat}
 
-/* ---------- COMO FUNCIONA ---------- */
-.passos{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:p}
-.passos li{counter-increment:p;min-width:0;background:var(--papel);border-radius:20px;padding:20px;border:2px dashed var(--malva)}
-.passos li::before{content:counter(p);width:40px;height:40px;border-radius:50%;background:var(--luz);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;color:var(--grafite);margin-bottom:12px}
-.passos strong{font-family:var(--f-titulo);font-weight:600;font-size:18px;display:block;color:var(--grafite)}
-.passos span{color:var(--texto-suave);font-size:15.5px}
-
-/* ---------- OFERTA ---------- */
+/* ---------- OFERTA + SELO COMPRA SEGURA ---------- */
 .oferta{background:linear-gradient(180deg,var(--pessego-clara),var(--malva-clara))}
-.oferta-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.oferta-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
 .oferta-grid>*{min-width:0}
-.inclui{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.inclui li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed var(--malva);padding-bottom:10px;font-weight:600}
-.inclui li span:last-child{color:var(--salvia-escura);font-size:14.5px;text-align:right;font-weight:800}
+.desejo-tit{display:block;color:var(--natal)}
+.inclui{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.inclui li{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px dashed var(--malva);padding-bottom:8px;font-weight:600;font-size:16px}
+.inclui li span:last-child{color:var(--salvia-escura);font-size:14px;text-align:right;font-weight:800;flex:none}
+.como-linha{margin-top:16px;background:var(--papel);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.45;color:var(--grafite);border:1.5px solid var(--malva)}
+.como-linha strong{color:var(--ameixa)}
 .etiqueta-wrap{position:relative;max-width:420px;margin:0 auto;width:100%}
-.etiqueta{position:relative;background:var(--papel);border-radius:22px;padding:48px 28px 30px;text-align:center;box-shadow:0 30px 60px -28px rgba(106,65,91,.55);transform:rotate(-1.5deg);border:2px dashed var(--malva);outline:10px solid var(--papel);outline-offset:-2px;transition:transform .3s}
-.etiqueta:hover{transform:rotate(0)}
-.etiqueta::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--malva-clara);box-shadow:inset 0 2px 3px rgba(0,0,0,.15)}
-.etiqueta .mao{font-size:30px;color:var(--ameixa)}
-.preco{font-family:var(--f-titulo);font-weight:700;color:var(--natal);line-height:1;margin-top:6px;display:flex;justify-content:center;align-items:flex-start;gap:4px;font-variant-numeric:tabular-nums}
-.preco small{font-size:24px;margin-top:10px}
-.preco b{font-size:78px;font-weight:700}
-.preco i{font-style:normal;font-size:32px;margin-top:10px}
-.etiqueta .pag{font-weight:800;margin-top:6px;color:var(--grafite)}
-.etiqueta .conta{color:var(--texto-suave);font-size:15.5px;margin-top:8px}
-.etiqueta .conta strong{display:block;color:var(--grafite);font-size:18px;font-family:var(--f-titulo);font-weight:600}
-.pergunta{margin-top:24px;background:var(--papel);border-radius:20px;padding:20px 22px;font-family:var(--f-titulo);font-weight:600;font-size:clamp(20px,2.6vw,24px);line-height:1.3;color:var(--natal);box-shadow:var(--sombra)}
-.etiqueta .cta{margin-top:22px;width:100%}
-.etiqueta .cta-nota{justify-content:center}
-.etiqueta-wrap .adesivo{width:22%;right:-10%;top:-10%;transform:rotate(10deg);animation:flutua2 5s ease-in-out infinite;z-index:2}
+.etiqueta{position:relative;background:var(--papel);border-radius:22px;padding:42px 24px 26px;text-align:center;box-shadow:0 30px 60px -28px rgba(106,65,91,.55);border:2px dashed var(--malva);outline:8px solid var(--papel);outline-offset:-2px}
+.etiqueta::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--malva-clara);box-shadow:inset 0 2px 3px rgba(0,0,0,.15)}
+.etiqueta .mao{font-size:22px;color:var(--ameixa)}
+.preco{font-family:var(--f-titulo);font-weight:700;color:var(--natal);line-height:1;margin-top:4px;display:flex;justify-content:center;align-items:flex-start;gap:4px;font-variant-numeric:tabular-nums}
+.preco small{font-size:22px;margin-top:8px}
+.preco b{font-size:70px;font-weight:700}
+.preco i{font-style:normal;font-size:28px;margin-top:8px}
+.etiqueta .pag{font-weight:800;margin-top:4px;color:var(--grafite)}
+.etiqueta .conta{color:var(--texto-suave);font-size:15px;margin-top:6px}
+.etiqueta .conta strong{color:var(--grafite);font-family:var(--f-titulo);font-weight:600}
+.garantia-mini{margin-top:14px;background:var(--salvia-clara);border:1.5px dashed var(--salvia);border-radius:14px;padding:10px 12px;text-align:left;font-size:13.5px;line-height:1.4;color:var(--salvia-escura)}
+.garantia-mini strong{display:block;font-size:14.5px;color:#24402B}
+.etiqueta .cta{margin-top:16px;width:100%}
+.etiqueta-wrap .adesivo{width:20%;right:-6%;top:-6%;transform:rotate(10deg);animation:flutua2 5s ease-in-out infinite;z-index:2}
+.selo-seguro{margin:14px auto 0;max-width:380px;display:flex;align-items:center;gap:12px;text-align:left;background:#EAF6EE;border:1.5px solid #68A97C;border-radius:16px;padding:12px 14px;color:#1E4D31}
+.selo-seguro .ss-ic{width:38px;height:38px;border-radius:50%;background:#2E7D4F;color:#fff;display:grid;place-items:center;flex:none}
+.selo-seguro .ss-ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.selo-seguro .ss-txt{display:grid;gap:2px;font-size:13px;line-height:1.35}
+.selo-seguro .ss-txt strong{font-family:var(--f-titulo);font-size:15px;color:#173D26}
 
-/* ---------- GARANTIA ---------- */
-.garantia-box{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--papel);border-radius:26px;padding:32px;border:2px dashed var(--salvia);box-shadow:var(--sombra)}
-.selo{width:124px;height:124px;border-radius:50%;background:var(--salvia);color:#24402B;display:grid;place-items:center;text-align:center;font-family:var(--f-titulo);font-weight:700;line-height:1;box-shadow:0 0 0 8px var(--salvia-clara);animation:gira 18s linear infinite}
-.selo>div{animation:gira 18s linear infinite reverse}
-@keyframes gira{to{transform:rotate(360deg)}}
-.selo{background:conic-gradient(from 0deg,var(--salvia) 0 12.5%,#BFD0C2 0 25%,var(--salvia) 0 37.5%,#BFD0C2 0 50%,var(--salvia) 0 62.5%,#BFD0C2 0 75%,var(--salvia) 0 87.5%,#BFD0C2 0)}
-.selo b{font-size:46px;display:block}
-.selo span{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.garantia-box h2{font-size:clamp(24px,4vw,30px)}
-.garantia-box p{color:var(--texto-suave);margin-top:10px}
-
-/* ---------- QUEM / FAQ ---------- */
-.quem{background:var(--azul-clara)}
-.quem p{margin-top:14px;color:var(--texto-suave)}
-.quem .assin{font-family:var(--f-mao);font-size:32px;color:var(--ameixa);margin-top:18px}
-.quem .slogan{margin-top:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
-.historia{display:grid;gap:14px;margin-top:20px}
-.historia p{margin:0;color:var(--texto-suave);font-size:17.5px}
-.historia strong{color:var(--ameixa)}
-.historia .missao{background:var(--papel);border-radius:18px;padding:18px 20px;color:var(--grafite);font-weight:600;border-left:4px solid var(--natal)}
-.faq{margin-top:24px;display:grid;gap:12px}
-details{background:var(--papel);border-radius:18px;padding:4px 20px;transition:box-shadow .2s}
+/* ---------- FAQ & QUEM FEZ ---------- */
+.faq-sec{background:var(--perola)}
+.faq{margin-top:20px;display:grid;gap:10px}
+details{background:var(--papel);border-radius:16px;padding:4px 18px;border:1px solid var(--malva-clara);transition:box-shadow .2s}
 details[open]{box-shadow:var(--sombra)}
-summary{cursor:pointer;list-style:none;font-family:var(--f-titulo);font-weight:600;font-size:18px;padding:14px 36px 14px 0;position:relative;color:var(--grafite)}
+summary{cursor:pointer;list-style:none;font-family:var(--f-titulo);font-weight:600;font-size:17.5px;padding:13px 36px 13px 0;min-height:48px;display:flex;align-items:center;position:relative;color:var(--grafite)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--malva-clara);color:var(--ameixa);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--malva-clara);color:var(--ameixa);display:grid;place-items:center;font-size:21px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 summary:focus-visible{outline:2px solid var(--ameixa);outline-offset:4px;border-radius:6px}
-details p{padding-bottom:16px;color:var(--texto-suave)}
+details p{padding-bottom:14px;color:var(--texto-suave);font-size:16px;line-height:1.5}
+.quem{background:var(--azul-clara)}
+.quem p.historia-curta{margin-top:12px;color:var(--texto-suave);font-size:16.5px;line-height:1.5}
+.quem .assin{font-family:var(--f-titulo);font-size:20px;font-weight:700;color:var(--ameixa);margin-top:12px}
 
-/* ---------- FINAL ---------- */
-.final{background:linear-gradient(160deg,var(--luz-clara),var(--pessego-clara) 55%,var(--malva-clara));text-align:center;padding-block:72px;overflow:hidden}
-.final h2{font-size:clamp(28px,5vw,44px);color:var(--grafite)}
-.final p{color:var(--texto-suave);margin:16px auto 0;max-width:52ch}
-.final p b{color:var(--natal)}
-.final .cta{margin-top:28px}
-.final .cta-nota{justify-content:center}
-.final .pacote{width:150px;margin:0 auto 18px;border-radius:24px;border:6px solid var(--papel);box-shadow:var(--sombra);animation:flutua 5s ease-in-out infinite;transform-origin:center}
-.costura-wrap{display:block;width:max-content;max-width:100%;margin:22px auto 0;filter:drop-shadow(0 10px 12px rgba(194,56,74,.35));transform:rotate(-2.5deg)}
-.costura{display:block;position:relative;background:var(--natal);color:#fff;font-family:var(--f-mao);font-weight:700;font-size:34px;line-height:1;padding:12px 44px 14px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
-.costura::before{content:"";position:absolute;inset:6px 22px;border-top:2.5px dashed rgba(255,255,255,.9);border-bottom:2.5px dashed rgba(255,255,255,.9);pointer-events:none}
-.vantagens{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.vantagens li{display:inline-flex;align-items:center;gap:8px;background:var(--salvia-clara);color:var(--salvia-escura);font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px}
-.vantagens li::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233F5C46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/contain no-repeat}
-.presente p strong{color:var(--grafite)}
-.reconhecimento{background:var(--perola)}
-.zap-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.zap-grid>*{min-width:0}
-.zap-texto .sec-intro strong{color:var(--ameixa)}
-.zap-nota{margin-top:14px;font-size:11px;opacity:.8;color:var(--texto-suave);font-style:italic}
-.zap{max-width:380px;width:100%;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(48,39,50,.55);border:8px solid var(--grafite);background:#EFE7DE}
-.zap-topo{display:flex;align-items:center;gap:10px;background:#2E5E4E;color:#fff;padding:12px 14px}
-.zap-topo b{display:block;font-size:15px;line-height:1.2}
-.zap-topo small{font-size:12px;opacity:.85}
-.zap-av{width:36px;height:36px;border-radius:50%;background:var(--pessego);color:var(--grafite);display:grid;place-items:center;font-weight:800}
-.zap-corpo{padding:14px 12px 18px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(106,65,91,.06) 1px,transparent 1px);background-size:14px 14px}
-.msg{max-width:82%;padding:8px 10px 6px;border-radius:12px;font-size:14.5px;line-height:1.4;color:#1F1A20;box-shadow:0 1px 1px rgba(0,0,0,.08);margin:0}
-.msg i{display:block;text-align:right;font-style:normal;font-size:11px;color:#7A7280;margin-top:2px}
-.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
-.msg.out{background:#D9F2CF;align-self:flex-end;border-top-right-radius:4px}
-.msg.sticker{background:transparent;box-shadow:none;padding:0}
-.msg.sticker img{width:96px;border-radius:14px}
+/* ---------- FINAL & FOOTER ---------- */
+.final{background:linear-gradient(160deg,var(--luz-clara),var(--pessego-clara) 55%,var(--malva-clara));text-align:center;padding-block:48px;overflow:hidden}
+.final h2{font-size:clamp(26px,5vw,40px);color:var(--grafite)}
+.final p.final-sub{color:var(--texto-suave);margin:12px auto 0;max-width:48ch;font-size:16.5px}
+.final p.final-sub b{color:var(--natal)}
+.final .cta{margin-top:20px}
+.final .pacote{width:116px;margin:0 auto 14px;border-radius:20px;border:5px solid var(--papel);box-shadow:var(--sombra);animation:flutua 5s ease-in-out infinite;transform-origin:center}
+.costura-wrap{display:block;width:max-content;max-width:100%;margin:16px auto 0;filter:drop-shadow(0 8px 10px rgba(194,56,74,.3));transform:rotate(-2deg)}
+.costura{display:block;position:relative;background:var(--natal);color:#fff;font-family:var(--f-titulo);font-weight:700;font-size:22px;line-height:1;padding:10px 34px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
+.costura::before{content:"";position:absolute;inset:5px 20px;border-top:2px dashed rgba(255,255,255,.9);border-bottom:2px dashed rgba(255,255,255,.9);pointer-events:none}
+footer{background:var(--perola);color:var(--texto-suave);font-size:14px;text-align:center;padding-block:24px calc(116px + env(safe-area-inset-bottom,0px))}
 .rodape-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:10px}
 .rodape-links a,.rodape-contato a{color:var(--ameixa);font-weight:700}
 footer p{margin-top:6px}
@@ -410,80 +314,28 @@ footer p{margin-top:6px}
 .cookies a{color:var(--ameixa);font-weight:700}
 .cookies button{flex:none;font:inherit;font-weight:800;background:var(--malva-clara);color:var(--ameixa);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .cookies button:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
-.cta-bloco{margin-top:36px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.cta-nota-centro{justify-content:center}
 @keyframes ctaPulso{
-  0%,100%{
-    transform:scale(1);
-    box-shadow:0 0 0 0 rgba(194,56,74,.55),0 14px 28px -12px rgba(194,56,74,.75);
-  }
-  50%{
-    transform:scale(1.03);
-    box-shadow:0 0 0 12px rgba(194,56,74,0),0 18px 34px -10px rgba(194,56,74,.9);
-  }
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(194,56,74,.55),0 14px 28px -12px rgba(194,56,74,.75)}
+  50%{transform:scale(1.025);box-shadow:0 0 0 10px rgba(194,56,74,0),0 18px 34px -10px rgba(194,56,74,.9)}
 }
-@keyframes ctaSeta{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(5px)}
-}
-.cta-animado{
-  animation:ctaPulso 2.6s ease-in-out infinite;
-}
-.cta-animado svg{
-  animation:ctaSeta 1.3s ease-in-out infinite;
-}
-.cta-animado:hover{
-  animation-play-state:paused;
-  transform:translateY(-3px) scale(1.04);
-}
-.nichos-topo{background:var(--malva-clara);padding-block:22px 26px}
+@keyframes ctaSeta{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.cta-animado{animation:ctaPulso 2.6s ease-in-out infinite}
+.cta-animado svg{animation:ctaSeta 1.3s ease-in-out infinite}
+.cta-animado:hover{animation-play-state:paused;transform:translateY(-3px) scale(1.03)}
+.nichos-topo{background:var(--malva-clara);padding-block:20px 22px}
 .nichos-topo .nichos-tit{margin-top:0}
-.nichos-sub{margin:12px auto 0;padding-inline:16px;max-width:72ch;text-align:center;font-size:14px;font-weight:700;color:var(--texto-suave)}
+.nichos-sub{margin:10px auto 0;padding-inline:16px;max-width:72ch;text-align:center;font-size:14px;font-weight:700;color:var(--texto-suave)}
 .vitrine{background:linear-gradient(180deg,var(--perola),var(--malva-clara))}
-.vitrine-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.vitrine-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
 .vitrine-grid>*{min-width:0}
-.vitrine-chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.vitrine-chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .vitrine-chips li{margin:0}
-.vitrine-chips button{font:inherit;display:inline-flex;align-items:center;gap:6px;background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px -4px rgba(106,65,91,.35);transition:background .15s,border-color .15s,transform .15s}
+.vitrine-chips button{font:inherit;display:inline-flex;align-items:center;gap:6px;min-height:40px;background:var(--papel);border:1.5px solid var(--malva);color:var(--ameixa);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px -4px rgba(106,65,91,.35);transition:background .15s,border-color .15s,transform .15s}
 .vitrine-chips button:hover{background:var(--malva-clara);border-color:var(--ameixa);transform:translateY(-1px)}
 .vitrine-chips button:focus-visible{outline:3px solid var(--natal);outline-offset:2px}
 .vitrine-chips .chip-ic{color:var(--natal);font-size:12px;line-height:1;transition:transform .15s}
 .vitrine-chips button:hover .chip-ic{transform:translateX(2px)}
-.cta-sec{margin-top:24px}
-.demo-col{min-width:0}
-.demo-tit{text-align:center;font-family:var(--f-titulo);font-weight:600;font-size:22px;color:var(--grafite);margin-bottom:18px;line-height:1.25}
-.demo-tit .eyebrow{display:flex;justify-content:center;margin-bottom:6px}
-.zap-col{min-width:0}
-.conclusao{margin:28px auto 0;max-width:640px;text-align:center;font-family:var(--f-titulo);font-weight:500;font-size:clamp(20px,3vw,26px);line-height:1.35;color:var(--grafite);background:var(--papel);border-radius:22px;padding:22px 26px;box-shadow:var(--sombra);border:2px dashed var(--salvia)}
-.conclusao strong{color:var(--natal);font-weight:600}
-.zap-nota{text-align:center;margin-top:12px}
-.perdas{margin-top:22px;background:var(--papel);border-radius:26px;padding:28px;box-shadow:var(--sombra);border:2px solid var(--pessego-clara)}
-.perdas-eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--natal)}
-.perdas h3{font-size:clamp(22px,3.4vw,28px);color:var(--grafite);margin-top:6px}
-.perdas-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:20px;align-items:center}
-.perdas-grid>*{min-width:0}
-.perdas-campos{display:grid;gap:6px}
-.perdas-campos label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-top:10px}
-.perdas-campos label b{color:var(--natal);font-variant-numeric:tabular-nums}
-.perdas-campos input{width:100%;accent-color:var(--natal);height:28px}
-.perdas-campos small{color:var(--texto-suave);font-size:13px}
-.perdas-res{background:linear-gradient(160deg,var(--pessego-clara),#FCE3E5);border-radius:20px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:2px}
-.perdas-res span{color:var(--texto-suave);font-weight:600;font-size:15px}
-.perdas-res b{font-family:var(--f-titulo);font-size:clamp(36px,6vw,48px);color:var(--natal);line-height:1.1;font-variant-numeric:tabular-nums}
-.perdas-res p{margin-top:8px;color:var(--grafite)}
-.perdas-cmp{font-size:14.5px;background:var(--papel);border-radius:12px;padding:8px 10px}
-.perdas-cmp strong{color:var(--salvia-escura)}
-.perdas-nota{display:block;margin-top:12px;font-size:12px;color:var(--texto-suave)}
-.des-ic,.pub-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
-.des-ic svg,.pub-ic svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.desejo:nth-child(1) .des-ic{background:var(--salvia-clara)}.desejo:nth-child(1) .des-ic svg{stroke:var(--salvia-escura)}
-.desejo:nth-child(2) .des-ic{background:#FCE3E5}.desejo:nth-child(2) .des-ic svg{stroke:var(--natal)}
-.desejo:nth-child(3) .des-ic{background:var(--luz-clara)}.desejo:nth-child(3) .des-ic svg{stroke:#8A6427}
-.pub-top{display:flex;align-items:center;gap:12px}
-.pub:nth-child(1) .pub-ic{background:var(--luz-clara)}.pub:nth-child(1) .pub-ic svg{stroke:#8A6427}
-.pub:nth-child(2) .pub-ic{background:var(--salvia-clara)}.pub:nth-child(2) .pub-ic svg{stroke:var(--salvia-escura)}
-.pub:nth-child(3) .pub-ic{background:var(--pessego-clara)}.pub:nth-child(3) .pub-ic svg{stroke:#8A3F22}
-footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-align:center;padding-block:24px calc(110px + env(safe-area-inset-bottom,0px))}
+.cta-sec{margin-top:20px}
 
 /* ---------- BARRA FIXA ---------- */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -10px 30px -14px rgba(106,65,91,.45);transform:translateY(110%);transition:transform .35s ease}
@@ -491,7 +343,7 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
 .barra div{line-height:1.2;min-width:0}
 .barra small{display:block;color:var(--texto-suave);font-size:12.5px;font-weight:600}
 .barra b{font-family:var(--f-titulo);font-size:22px;color:var(--natal)}
-.barra .cta{padding:12px 22px;font-size:16px;flex:none;box-shadow:0 8px 18px -10px rgba(194,56,74,.8)}
+.barra .cta{padding:12px 22px;font-size:16px;min-height:48px;flex:none;box-shadow:0 8px 18px -10px rgba(194,56,74,.8)}
 .aviso{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ameixa);color:var(--perola);padding:12px 18px;border-radius:14px;font-size:14.5px;z-index:30;max-width:calc(100% - 32px);text-align:center}
 
 /* ---------- ENTRADA AO ROLAR (só onde o navegador suporta) ---------- */
@@ -502,44 +354,38 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
 
 /* ---------- RESPONSIVO ---------- */
 @media (max-width:860px){
-  .hero-grid,.app-grid,.oferta-grid,.pub-grid,.zap-grid,.livro-grid,.vitrine-grid,.perdas-grid{grid-template-columns:1fr}
-  .perdas{padding:22px 18px}
-  .livro{padding:24px 20px}
-  .demo-grid{padding:28px 20px;gap:24px}
+  .oferta-grid,.vitrine-grid,.des-grid{grid-template-columns:1fr}
   .hero-img{max-width:380px}
-  .des-grid,.bonus-grid{grid-template-columns:1fr}
-  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bonus-grid{gap:28px}
 }
 @media (max-width:620px){
-  body{font-size:16.5px}
-  section{padding-block:52px}
-  .dores-lista,.pub-grid,.passos{grid-template-columns:1fr}
-  .dor{grid-template-columns:44px 1fr 26px;gap:12px;padding:16px}
-  .dor .ic{width:44px;height:44px;border-radius:14px}
-  .virada{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .virada .rosto{width:120px;height:120px}
-  .balao::before{left:50%;top:-12px;margin-left:-12px;border:12px solid transparent;border-bottom-color:var(--papel);border-top:0}
-  .garantia-box{grid-template-columns:1fr;justify-items:start;padding:26px}
-  .hero .cta,.final .cta,.cta-bloco .cta,.vitrine-resumo .cta,.dores-cta .cta{width:100%;max-width:440px;font-size:16.5px;padding:16px 18px;text-align:center}
-  .vitrine-resumo,.dores-cta{flex-direction:column;align-items:stretch;padding:18px;text-align:center}
+  body{font-size:16px}
+  section{padding-block:34px}
+  .dores-lista{grid-template-columns:1fr;gap:10px;margin-top:20px}
+  .dor{grid-template-columns:42px 1fr 24px;gap:10px;padding:14px}
+  .dor .ic{width:42px;height:42px;border-radius:12px}
+  .hero{padding-block:0 22px}
+  .fio{height:28px}
+  .hero-topo{gap:6px 8px;margin-top:2px}
+  .eyebrow{font-size:11.5px}
+  .hero-cont{font-size:12px;padding:3px 9px}
+  .hero h1{font-size:clamp(25px,7.1vw,30px);margin-top:8px;line-height:1.13}
+  .hero-sub{margin-top:9px;font-size:16px;line-height:1.42}
+  .hero .cta{margin-top:14px;padding:13px 16px;font-size:16px;min-height:50px;width:100%}
+  .cta-garantia{margin-top:8px;justify-content:center;font-size:12.5px;gap:4px 6px}
+  .hero-respostas{margin-top:9px;gap:5px}
+  .hero-respostas li{font-size:13.5px;line-height:1.32}
+  .vitrine .cta,.final .cta,.vitrine-resumo .cta,.dores-cta .cta,.oferta .cta{width:100%;max-width:440px;font-size:16.5px;padding:14px 18px;min-height:50px;text-align:center}
+  .vitrine-resumo,.dores-cta{flex-direction:column;align-items:stretch;padding:16px;text-align:center}
   .gal-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
   .gal-tabs::-webkit-scrollbar{display:none}
   .gal-palco{height:clamp(240px,46dvh,360px);padding:8px 38px}
   .gal-seta{width:32px;height:32px;font-size:18px}
-  .fio{height:42px}
-  .hero h1{font-size:30px;margin-top:8px}
-  .hero-sub{margin-top:12px;font-size:15.5px;line-height:1.5}
-  .hero .cta{margin-top:18px}
-  .cta-garantia{margin-top:10px;justify-content:center;font-size:13px;gap:4px 8px}
-  .hero-respostas{margin-top:10px;gap:5px}
-  .hero-respostas li{font-size:13px;line-height:1.35}
-  .contagem{margin-top:14px}
   .inclui li{flex-direction:column;gap:2px}
   .inclui li span:last-child{text-align:left}
   .barra small{display:none}
-  .chip.c1{left:-2%}.chip.c2{right:-2%}.chip.c3{left:-2%}
-  .chip{font-size:13px;max-width:200px}
+  .chip.c1{left:6px;top:6%}.chip.c2{right:6px;top:44%}.chip.c3{left:6px;bottom:6%}
+  .chip{font-size:12.5px;max-width:190px;padding:8px 10px}
+  .etiqueta{padding:36px 18px 22px;outline-width:6px}
   .etiqueta-wrap .adesivo{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -576,12 +422,15 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
     <circle class="lamp" cx="1060" cy="28" r="7" fill="#7FA585" color="#7FA585"/>
     <circle class="lamp" cx="1150" cy="28" r="7" fill="#F2B8A0" color="#F2B8A0"/>
   </svg>
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-texto">
-      <span class="eyebrow">Mega Pacotão de Natal da Artesã</span>
-      <h1>Venda mais neste Natal com <em>todos os seus pedidos organizados</em> na palma da mão</h1>
-      <p class="hero-sub">Chega de pedido perdido no caderno, cliente esquecida no áudio e entrega anotada no print. O <strong>aplicativo Meu EncomendArt</strong> foi feito para empreendedoras que trabalham com encomendas. <strong>Não é planilha cheia de fórmulas nem e-book:</strong> é um sistema de gerenciamento inteligente e fácil que reúne pedidos, prazos, entregas e pagamentos num só lugar, mais <strong>3 bônus natalinos</strong> para vender mais.</p>
-      <a class="cta js-checkout" id="cta-hero" href="#oferta">
+      <div class="hero-topo">
+        <span class="eyebrow">Mega Pacotão de Natal da Artesã</span>
+        <span class="hero-cont" id="dias-wrap">Faltam <b id="dias">–</b> <span id="dias-txt">dias para o Natal</span></span>
+      </div>
+      <h1>Chega de <em>pedido esquecido</em> e de guardar tudo na cabeça</h1>
+      <p class="hero-sub">Pedidos, prazos, entregas e pagamentos num só lugar, no celular, na palma da sua mão. <strong>Mais 3 bônus de Natal.</strong></p>
+      <a class="cta js-checkout cta-animado" id="cta-hero" href="#oferta">
         Quero organizar meu ateliê e faturar mais · R$ 48,90
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -596,31 +445,13 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
         <li><span class="hr-ic" aria-hidden="true">🔒</span><span>Não acessa banco, Pix nem cartão: os valores são anotações suas.</span></li>
         <li><span class="hr-ic" aria-hidden="true">🎁</span><span>Para qualquer pessoa que trabalha com encomenda: papelaria, MDF, cestas, festas, brindes, confeitaria e muito mais.</span></li>
         <li><span class="hr-ic" aria-hidden="true">📩</span><span>Acesso na hora, pelo e-mail da compra, direto no celular.</span></li>
+        <li><span class="hr-ic" aria-hidden="true">🛡️</span><span>Pagamento seguro processado pela Cakto, com garantia de 7 dias.</span></li>
       </ul>
-      <div class="contagem"><b id="dias">–</b><span id="dias-txt">dias para o Natal</span></div>
-    </div>
-    <div class="hero-img">
-      <img class="principal" src="img/artesa.webp" fetchpriority="high" decoding="async" alt="Artesã sorridente no ateliê, segurando tesoura e pistola de cola quente" width="941" height="1176">
-      <div class="chip c1"><i><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></i><span><b>Novo pedido</b><small>30 caixinhas · entrega 20/12</small></span></div>
-      <div class="chip c2"><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><b>Pagamento recebido</b><small>Saldo de R$ 480,00</small></span></div>
-      <div class="chip c3"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span><b>Entregas de hoje</b><small>3 pedidos prontos</small></span></div>
     </div>
   </div>
 </header>
 
 <main>
-<!-- ===================== NICHOS (topo) ===================== -->
-<section class="nichos-topo">
-  <p class="nichos-tit">Feito para artesãs, confeiteiras, crocheteiras ou quem trabalha com</p>
-  <div class="faixa" aria-label="Nichos atendidos: papelaria personalizada, caixa cartonada, cesta de café, confeitaria, doces personalizados, crochê, amigurumi, tecido e costura, resina, brindes corporativos, kits e lembrancinhas, velas, topos e festas, macramê, convites, mesa posta, sacolinhas decoradas, vasos, plaquinhas, buquês, MDF e muito mais">
-    <div class="faixa-trilho" aria-hidden="true">
-      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
-      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
-    </div>
-  </div>
-  <p class="nichos-sub">Ajuda na rotina de quem atende sob encomenda, seja qual for o seu ramo.</p>
-</section>
-
 <!-- ===================== VITRINE DO APP ===================== -->
 <section class="vitrine">
   <div class="wrap">
@@ -628,7 +459,7 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
       <div class="vitrine-texto">
         <span class="eyebrow">Conheça por dentro</span>
         <h2 class="sec-titulo">Este é o aplicativo que vai organizar o seu ateliê o ano inteiro</h2>
-        <p class="sec-intro">Cadastro de clientes, pedidos, produção, finanças, simulador de orçamento, tutorial interativo e suporte dentro do próprio app. Funciona para o dia a dia de qualquer pessoa que vende por encomenda, de forma simples e na palma da mão.</p>
+        <p class="sec-intro">Toque e veja as telas reais do app.</p>
         <ul class="vitrine-chips" aria-label="Toque em uma aba para abrir a demonstração do aplicativo">
           <li><button type="button" data-slide="1">Pedidos <span class="chip-ic" aria-hidden="true">▸</span></button></li>
           <li><button type="button" data-slide="3">Orçamento no WhatsApp <span class="chip-ic" aria-hidden="true">▸</span></button></li>
@@ -661,6 +492,18 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
   </div>
 </section>
 
+<!-- ===================== NICHOS ===================== -->
+<section class="nichos-topo">
+  <p class="nichos-tit">Feito para você que cansou da agenda de papel confusa e a rotina desorganizada</p>
+  <div class="faixa" aria-label="Nichos atendidos: papelaria personalizada, caixa cartonada, cesta de café, confeitaria, doces personalizados, crochê, amigurumi, tecido e costura, resina, brindes corporativos, kits e lembrancinhas, velas, topos e festas, macramê, convites, mesa posta, sacolinhas decoradas, vasos, plaquinhas, buquês, MDF e muito mais">
+    <div class="faixa-trilho" aria-hidden="true">
+      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
+      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
+    </div>
+  </div>
+  <p class="nichos-sub">Ajuda na rotina de quem atende sob encomenda, seja qual for o seu ramo.</p>
+</section>
+
 <!-- ===================== DORES ===================== -->
 <section class="dores">
   <div class="wrap">
@@ -672,8 +515,7 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
       <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></svg></span><span><strong>Esqueceu quem já pagou o sinal</strong><span class="d">Fica sem graça de cobrar, ou entrega e só depois percebe que faltou receber.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
       <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5h2M13 14.5h2"/></svg></span><span><strong>Duas entregas no mesmo dia</strong><span class="d">Aceitou tudo no entusiasmo e a semana do Natal virou noites sem dormir.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
       <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18.5V7a3 3 0 013-3h10a3 3 0 013 3v6a3 3 0 01-3 3H8z"/><path d="M9 9.5h6M9 12.5h3"/></svg></span><span><strong>Mandou o preço e a cliente sumiu</strong><span class="d">Você não sabe o que responder no WhatsApp para a conversa virar pedido.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
-      <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-6M21 20H3"/><path d="M15 6l2-2 2 2M17 4v6" /></svg></span><span><strong>Trabalhou muito e não sabe se lucrou</strong><span class="d">O dinheiro entra e sai misturado com material, frete e as contas de casa.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
-      <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M19 8v6M16 11h6"/></svg></span><span><strong>Quer mais clientes neste Natal</strong><span class="d">Mas não sabe por onde começar a divulgar nem como fazer seu trabalho parecer presente.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
+      <li class="surge"><button class="dor" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-6M21 20H3"/><path d="M15 6l2-2 2 2M17 4v6"/></svg></span><span><strong>Trabalhou muito e não sabe se lucrou</strong><span class="d">O dinheiro entra e sai misturado com material, frete e as contas de casa.</span></span><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></button></li>
     </ul>
     <div class="placar" aria-live="polite"><div class="barra-p"><i id="placar-barra"></i></div><p id="placar-txt">Toque nos cartões acima</p></div>
 
@@ -690,304 +532,54 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>
       <div><strong>No Natal, desorganização custa vendas.</strong><p>A cliente que espera resposta compra de outra profissional. O pedido esquecido vira reembolso. A entrega atrasada não volta no ano que vem. Quem se organiza agora sai na frente.</p></div>
     </div>
-
-    <div class="perdas surge" id="perdas">
-      <p class="perdas-eyebrow">Faça a conta</p>
-      <h3>Quanto a desorganização pode estar custando para você?</h3>
-      <div class="perdas-grid">
-        <div class="perdas-campos">
-          <label for="p-qtd">Pedidos por mês <b id="v-qtd">30</b></label>
-          <input type="range" id="p-qtd" min="5" max="150" step="5" value="30">
-          <label for="p-val">Valor médio de cada pedido <b id="v-val">R$ 60</b></label>
-          <input type="range" id="p-val" min="10" max="500" step="5" value="60">
-          <label for="p-esc">De cada 10 vendas, quantas escapam? <b id="v-esc">1</b></label>
-          <input type="range" id="p-esc" min="0" max="5" step="1" value="1">
-          <small>Cliente que desiste por demora na resposta, pedido esquecido, saldo que não foi cobrado.</small>
-        </div>
-        <div class="perdas-res" aria-live="polite">
-          <span>Você pode estar deixando de ganhar</span>
-          <b id="r-mes">R$ 180</b>
-          <span>por mês</span>
-          <p>Em 6 meses: <strong id="r-6m">R$ 1.080</strong></p>
-          <p class="perdas-cmp">O Pacotão custa <strong>R$ 48,90</strong>, uma única vez.</p>
-        </div>
-      </div>
-      <small class="perdas-nota">Simulação com os números que você escolheu.</small>
-    </div>
-
-    <div class="virada surge">
-      <div class="rosto"><img src="img/bella.webp" alt="Bella, da Bela Arte Lucrativa, sorrindo no ateliê" width="440" height="440" loading="lazy" decoding="async"></div>
-      <div class="balao">
-        <span class="mao">Agora imagina, artesã…</span>
-        <p>Você abre o celular e está tudo ali: cada pedido, cada prazo, cada pagamento. Nenhuma cliente esquecida, nenhuma entrega atrasada. Você diz “sim” para mais encomendas sem medo, atende com carinho, recebe indicações… e vê o faturamento do Natal crescer.</p>
-        <p><strong>Essa é a sensação de ter o ateliê organizado na palma da mão.</strong></p>
-      </div>
-    </div>
-
-    <div class="cta-bloco surge">
-      <a class="cta js-checkout cta-animado" href="#oferta">
-        Quero meu ateliê em paz neste fim de ano
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <div class="cta-nota cta-nota-centro"><span>Acesso imediato</span><span>Pagamento único de R$ 48,90</span><span>Garantia de 7 dias</span></div>
-    </div>
   </div>
 </section>
 
-<!-- ===================== DESEJOS ===================== -->
-<section class="desejos">
+<!-- ===================== O QUE MUDA NO SEU ATELIÊ ===================== -->
+<section class="mudanca">
   <div class="wrap">
     <div class="centro">
-      <span class="eyebrow">Feito para você, artesã</span>
-      <h2 class="sec-titulo">O aplicativo Meu EncomendArt transforma organização em mais vendas</h2>
+      <span class="eyebrow">Na prática</span>
+      <h2 class="sec-titulo">O que muda no seu ateliê</h2>
     </div>
-    <p class="naoebook surge"><b>Não é e-book. Não é planilha.</b>É um aplicativo de verdade: um sistema completo e inteligente na palma da sua mão. E você não precisa entender nada de tecnologia, porque tudo é simples, intuitivo e fácil de usar desde o primeiro toque.</p>
+    <div class="hero-img mudanca-foto surge">
+      <img class="principal" src="img/artesa.webp" loading="lazy" decoding="async" alt="Artesã sorridente no ateliê, segurando tesoura e pistola de cola quente" width="941" height="1176">
+      <div class="chip c1"><i><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></i><span><b>Novo pedido</b><small>30 caixinhas · entrega 20/12</small></span></div>
+      <div class="chip c2"><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><b>Pagamento recebido</b><small>Saldo de R$ 480,00</small></span></div>
+      <div class="chip c3"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span><b>Entregas de hoje</b><small>3 pedidos prontos</small></span></div>
+    </div>
     <div class="des-grid">
       <article class="desejo surge">
-        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="num">Faturar mais</span>
-        <h3>Aceitar mais encomendas sem perder o controle</h3>
-        <p>Quando você enxerga a agenda de produção e os prazos, sabe exatamente quantos pedidos ainda cabem. Diz “sim” com segurança, e não por impulso.</p>
-        <p class="como">Com o aplicativo: pedidos, prazos e lucro real à vista + o livro Fature Muito Mais no Natal</p>
+        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+        <h3>Aceite mais encomendas sem perder o controle</h3>
+        <p>Enxergue a agenda e os prazos e diga sim sabendo quantos pedidos ainda cabem na semana.</p>
       </article>
       <article class="desejo surge">
-        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span><span class="num">Mais clientes</span>
+        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span>
         <h3>Clientes que voltam e indicam você</h3>
-        <p>Cliente bem atendida, que recebe no dia combinado e numa embalagem caprichada, volta na próxima temporada e manda a amiga. Organização também é marketing.</p>
-        <p class="como">Com o aplicativo: histórico de cada cliente + embalagens, cartões e figurinhas natalinas</p>
+        <p>Entrega no prazo, atendimento carinhoso e embalagem caprichada fazem a cliente virar fã.</p>
       </article>
       <article class="desejo surge">
-        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="num">Paz no Natal</span>
-        <h3>Chegar na ceia com tudo entregue</h3>
-        <p>Sem madrugada produzindo no dia 24 nem susto de pedido esquecido. Tempo e cabeça leve para curtir quem você ama.</p>
-        <p class="como">Com o aplicativo: entregas do dia, da semana e do mês sempre à vista</p>
+        <span class="des-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+        <h3>Chegue ao Reveillon com a mente tranquila</h3>
+        <p>Tudo entregue sem madrugada corrida e com cada sinal e saldo conferido na palma da mão.</p>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- ===================== PÚBLICOS ===================== -->
-<section class="publicos">
-  <div class="wrap">
-    <span class="eyebrow">Funciona do seu jeito de vender</span>
-    <h2 class="sec-titulo">Está começando, tem muitas clientes ou faz pedidos grandes? O aplicativo foi feito para você</h2>
-    <div class="pub-grid">
-      <article class="pub surge">
-        <div class="pub-top"><span class="pub-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2.5-5-7-5 0 4 2.5 5 7 5z"/></svg></span><span class="pub-tag">Começando agora</span></div>
-        <h3>Ainda não tem tantas clientes quanto gostaria</h3>
-        <p>Nessa fase, cada cliente conta. Atender bem, cumprir o prazo e lembrar de cada detalhe é o que faz ela voltar e indicar você para as amigas.</p>
-        <ul>
-          <li>Comece organizada desde o primeiro pedido</li>
-          <li>Ficha de cada cliente para encantar e vender de novo</li>
-          <li>Custo e lucro à vista para cobrar o preço certo</li>
-          <li>Bônus com caminhos simples para conquistar clientes neste Natal</li>
-        </ul>
-      </article>
-      <article class="pub surge">
-        <div class="pub-top"><span class="pub-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17V6a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H8zM20 9v11l-3-2.5h-6"/></svg></span><span class="pub-tag">Muitas clientes</span></div>
-        <h3>Uma caneca aqui, uma cesta ali, três lembrancinhas acolá</h3>
-        <p>São dezenas de conversas no WhatsApp, cada uma com nome, tema, cor, data e forma de pagamento diferentes.</p>
-        <ul>
-          <li>Cada cliente com seus pedidos e histórico</li>
-          <li>Status de cada peça: a fazer, produzindo, pronto, entregue</li>
-          <li>Lembrete de quem ainda falta pagar</li>
-          <li>Visão das entregas do dia, da semana e do mês</li>
-        </ul>
-      </article>
-      <article class="pub surge">
-        <div class="pub-top"><span class="pub-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg></span><span class="pub-tag">Pedidos grandes</span></div>
-        <h3>Escola pediu 120 lembrancinhas, empresa pediu 80 kits de fim de ano</h3>
-        <p>Aqui um erro de quantidade, prazo ou valor sai caro. E não dá para depender da memória.</p>
-        <ul>
-          <li>Pedido com itens, quantidades e valores</li>
-          <li>Sinal, saldo e data de cada pagamento</li>
-          <li>Prazo de produção e data de entrega à vista</li>
-          <li>Entradas e lucro do período para saber se valeu a pena</li>
-        </ul>
-      </article>
-    </div>
-    <p class="nichos-tit">Feito para quem trabalha com</p>
-  </div>
-  <div class="faixa" aria-label="Nichos atendidos: papelaria personalizada, caixa cartonada, cesta de café, confeitaria, doces personalizados, crochê, amigurumi, tecido e costura, resina, brindes corporativos, kits e lembrancinhas, velas, topos e festas, macramê, convites, mesa posta, sacolinhas decoradas, vasos, plaquinhas, buquês, MDF e muito mais">
-    <div class="faixa-trilho" aria-hidden="true">
-      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
-      <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== APP ===================== -->
-<section class="app">
-  <div class="wrap">
-    <span class="eyebrow">O coração do pacotão</span>
-    <h2 class="sec-titulo">Aplicativo Meu EncomendArt: seu ateliê inteiro na palma da mão</h2>
-    <p class="sec-intro">Ele não é um sistema de loja adaptado. Foi pensado do zero para a rotina da artesã que recebe encomendas pelo WhatsApp e dá conta de tudo sozinha. Por isso é tão simples: sem curso, sem complicação. Você cadastra o primeiro pedido em poucos minutos.</p>
-    <div class="app-grid">
-      <div>
+    <p class="perfis-linha surge"><strong>Se você está:</strong> Começando agora · ou Tem muitas clientes · ou Tem Pedidos grandes · ou quer escalar o seu negócio, não importa. O aplicativo serve para o momento que você está hoje no seu trabalho.</p>
+    <details class="detalhe-bloco">
+      <summary>Ver todas as funções do app</summary>
+      <div class="detalhe-corpo">
         <ul class="recursos">
-          <li class="surge"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><div><strong>Cadastro de clientes</strong><span>Nome, WhatsApp, preferências e histórico de cada cliente. Você sabe quem é favorita, quem sempre volta e para quem oferecer de novo.</span></div></li>
-          <li class="surge"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></span><div><strong>Status de cada pedido</strong><span>Veja com clareza em qual etapa está cada encomenda e qual é o próximo passo.</span>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><div><strong>Cadastro de clientes</strong><span>Nome, WhatsApp, preferências e histórico completo de cada cliente para oferecer de novo.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></span><div><strong>Status de cada pedido</strong><span>Veja com clareza em qual etapa está cada encomenda e qual é o próximo passo.</span>
             <div class="status-chips" aria-label="Exemplos de status"><i class="s1">Aguardando arte</i><i class="s2">Arte aprovada</i><i class="s3">Em produção</i><i class="s4">Falta o restante do pagamento</i><i class="s5">Pronto para entrega</i></div></div></li>
-          <li class="surge"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><strong>Prazos e entregas</strong><span>Visualize as entregas do dia, da semana e do mês. Nada de susto na véspera.</span></div></li>
-          <li class="surge"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Custo, lucro e financeiro</strong><span>Sinal, saldo, o que falta receber, custo de material e o lucro real de cada pedido. Você registra os pagamentos; o aplicativo não acessa sua conta bancária.</span></div></li>
-          <li class="surge"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span><div><strong>Uma palavra de fé todo dia</strong><span>Ao abrir o aplicativo, uma mensagem bíblica de incentivo para começar o trabalho com ânimo.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><strong>Prazos e entregas</strong><span>Visualize as entregas do dia, da semana e do mês para nunca passar aperto na véspera.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Custo, lucro e financeiro</strong><span>Sinal, saldo, o que falta receber, custo de material e lucro real. Você registra os valores; não acessa conta bancária.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span><div><strong>Uma palavra de fé todo dia</strong><span>Ao abrir o aplicativo, uma mensagem bíblica de incentivo para começar o trabalho com ânimo.</span></div></li>
         </ul>
-        <p class="processo">Todo o processo do seu ateliê, do primeiro “oi” no WhatsApp até a entrega, na palma da sua mão.</p>
+        <p class="naoebook-nota"><strong>Não é e-book nem planilha com fórmulas.</strong> É um aplicativo completo na palma da mão, simples de usar desde o primeiro toque.</p>
       </div>
-      <div class="demo-col">
-        <p class="demo-tit"><span class="eyebrow">Experimente agora</span>Toque e veja um pedido andar até a entrega</p>
-        <div class="celular" role="group" aria-label="Demonstração interativa de um pedido no app">
-          <div class="tela">
-            <div class="tela-top"><b>Meu EncomendArt</b><span>Demonstração</span></div>
-            <div class="pedido">
-              <div class="pedido-h"><b>Kits de fim de ano</b><small>Pedido nº 014</small></div>
-              <dl>
-                <dt>Cliente</dt><dd>Escola Jardim Encantado</dd>
-                <dt>Itens</dt><dd>80 caixinhas</dd>
-                <dt>Total</dt><dd>R$ 960,00</dd>
-                <dt>Recebido</dt><dd id="d-recebido">R$ 480,00</dd>
-                <dt>Falta receber</dt><dd class="falta" id="d-falta">R$ 480,00</dd>
-                <dt>Entrega</dt><dd>18/12, às 14h</dd>
-              </dl>
-              <div class="etapas" id="etapas"><span>Arte ok</span><span>Produção</span><span>Pronto</span><span>Entregue</span></div>
-            </div>
-            <div class="acoes">
-              <button type="button" id="bt-status">Avançar etapa</button>
-              <button type="button" id="bt-pagar">Registrar saldo</button>
-            </div>
-            <p class="notif" id="notif" aria-live="polite">Lembrete: cobrar o saldo na entrega</p>
-          </div>
-        </div>
-        <p class="demo-dica">Toque nos botões e sinta como é fácil</p>
-      </div>
-    </div>
-
-    <div class="cta-bloco surge">
-      <a class="cta js-checkout cta-animado" href="#oferta">
-        Quero o ateliê inteiro na palma da minha mão
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <div class="cta-nota cta-nota-centro"><span>Aplicativo completo</span><span>Sem mensalidade</span><span>Acesso imediato</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== RECONHECIMENTO ===================== -->
-<section class="reconhecimento">
-  <div class="wrap zap-grid">
-    <div class="zap-texto">
-      <span class="eyebrow">O reconhecimento que você merece</span>
-      <h2 class="sec-titulo">Imagina receber uma mensagem assim depois de cada entrega</h2>
-      <p class="sec-intro">Pedido no prazo, do jeitinho combinado, com embalagem caprichada. É assim que uma cliente vira fã, volta na próxima temporada e ainda indica você para as amigas.</p>
-    </div>
-    <div class="zap-col"><div class="zap surge" role="img" aria-label="Ilustração de conversa no WhatsApp: a cliente agradece a artesã pelas caixinhas entregues no prazo e diz que vai indicá-la para as amigas">
-      <div class="zap-topo"><span class="zap-av">J</span><div><b>Juliana</b><small>cliente</small></div></div>
-      <div class="zap-corpo">
-        <p class="msg in">Oii! As caixinhas chegaram hoje e ficaram LINDAS 😍<i>14:02</i></p>
-        <p class="msg in">Tudo certinho, no dia combinado e do jeitinho que eu pedi. As professoras amaram!<i>14:03</i></p>
-        <p class="msg in">Você foi organizada do começo ao fim, me avisou de cada etapa. Já quero encomendar as etiquetas do material escolar do meu filho 📚<i>14:03</i></p>
-        <p class="msg out">Que alegria ler isso! Obrigada pela confiança 💕<i>14:10 ✓✓</i></p>
-        <div class="msg out sticker"><img src="img/bonus-figurinhas.webp" alt="" width="106" height="94" loading="lazy" decoding="async"></div>
-        <p class="msg in">Vou indicar você para todas as minhas amigas!<i>14:12</i></p>
-      </div>
-    </div></div>
-  </div>
-  <div class="wrap">
-    <p class="zap-nota">*Imagem ilustrativa</p>
-    <p class="conclusao surge"><strong>Esse reconhecimento começa com organização.</strong> Do primeiro “oi” até a entrega, sem dor de cabeça.</p>
-  </div>
-</section>
-
-<!-- ===================== BÔNUS ===================== -->
-<section class="bonus">
-  <div class="wrap">
-    <div class="centro">
-      <span class="eyebrow">E tem presente embaixo da árvore</span>
-      <h2 class="sec-titulo">3 bônus natalinos para encantar e vender mais</h2>
-      <p class="sec-intro">Organizar é metade do caminho. A outra metade é fazer a cliente se apaixonar pelo seu trabalho e indicar você.</p>
-    </div>
-    <div class="bonus-grid">
-      <article class="presente surge">
-        <span class="fita">Bônus 1</span>
-        <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-embalagens.webp" alt="Ilustração de presente com laço vermelho e etiqueta" width="112" height="102"></div>
-        <h3>Embalagens e Cartões Natalinos</h3>
-        <p><strong>Mais de 30 modelos natalinos</strong> para lembrancinhas de todas as formas e tamanhos: rótulos, caixas, tags, cartões de oferecimento e muito mais. É só imprimir em casa e montar suas encomendas.</p>
-      </article>
-      <article class="presente surge">
-        <span class="fita">Bônus 2</span>
-        <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-figurinhas.webp" alt="Figurinha do Papai Noel" width="106" height="94"></div>
-        <h3>Figurinhas Natalinas para WhatsApp</h3>
-        <p>Você recebe direto no seu WhatsApp e instala com <strong>2 cliques</strong>. Seu atendimento fica personalizado, carinhoso e marcante para cada cliente.</p>
-      </article>
-      <article class="presente surge">
-        <span class="fita">Bônus 3</span>
-        <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-livro.webp" alt="Ilustração de livro aberto com gráfico" width="122" height="90"></div>
-        <h3>Livro Digital Interativo: Fature Muito Mais no Natal</h3>
-        <p>Métodos simples para conquistar mais clientes nesta época, divulgar seu trabalho e conversar melhor no WhatsApp.</p>
-      </article>
-    </div>
-    <div class="livro surge">
-      <div class="livro-cab">
-        <span class="fita-mini">Por dentro do Bônus 3</span>
-        <h3>Muito mais que um livro: um guia que trabalha junto com você</h3>
-        <p>São 12 capítulos práticos e um bônus de Ano Novo, escritos pela Bella a partir de perrengues reais. E é interativo: você calcula, simula e gera suas mensagens ali mesmo, no celular.</p>
-      </div>
-      <div class="livro-grid">
-        <div>
-          <p class="livro-sub">6 ferramentas interativas</p>
-          <ul>
-            <li><b>Calculadora de preço:</b> descubra o valor que paga o material, o seu tempo e ainda dá lucro</li>
-            <li><b>Gerador de mensagens:</b> textos prontos para WhatsApp e Instagram com os seus dados</li>
-            <li><b>Quiz do ateliê:</b> descubra sua fase e por onde começar</li>
-            <li><b>Combinador de ofertas:</b> seu artesanato + uma ocasião de Natal = ideia pronta para vender</li>
-            <li><b>Cronograma de novembro e dezembro:</b> plano em ciclos de 7 dias com as datas-limite</li>
-            <li><b>Planilha de metas:</b> simulador de faturamento e registro de pedidos</li>
-          </ul>
-        </div>
-        <div>
-          <p class="livro-sub">E ainda</p>
-          <ul>
-            <li>Escada de kits para a cliente escolher o “do meio”</li>
-            <li>Gatilhos mentais para usar com verdade nas suas vendas</li>
-            <li>12 ideias para o seu bairro descobrir o seu ateliê</li>
-            <li>Roteiro de vídeo de 3 cenas para gravar com o celular</li>
-            <li>Como reativar clientes antigas e pedir indicações</li>
-            <li>O produto campeão do Natal com passo a passo de produção</li>
-            <li>Dados de pesquisa com fonte e lista de materiais</li>
-            <li><b>Bônus:</b> como estender as vendas até o Ano Novo</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <p class="para-sempre">Os bônus são seus para sempre</p>
-
-    <div class="cta-bloco surge">
-      <a class="cta js-checkout cta-animado" href="#oferta">
-        Quero destravar o aplicativo + todos os 3 bônus
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <div class="cta-nota cta-nota-centro"><span>De R$ 197 por apenas R$ 48,90</span><span>Bônus vitalícios</span><span>Sem mensalidade</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== COMO FUNCIONA ===================== -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Do clique ao primeiro pedido organizado</span>
-    <h2 class="sec-titulo">Como funciona</h2>
-    <ol class="passos">
-      <li class="surge"><strong>Garanta seu pacotão</strong><span>Pagamento seguro pela Cakto, por Pix ou cartão.</span></li>
-      <li class="surge"><strong>Receba o e-mail de acesso</strong><span>Assim que o pagamento é aprovado, o acesso chega no e-mail que você usou na compra.</span></li>
-      <li class="surge"><strong>Crie sua senha e salve o atalho</strong><span>No primeiro acesso, você cria sua senha e coloca o ícone do aplicativo na tela do celular. Depois é só tocar e usar.</span></li>
-      <li class="surge"><strong>Comece a organizar</strong><span>Cadastre o primeiro pedido em poucos minutos e baixe seus bônus natalinos.</span></li>
-    </ol>
-    <ul class="vantagens surge">
-      <li>Sem baixar em loja de aplicativos</li>
-      <li>Não ocupa a memória do celular</li>
-      <li>Sem propaganda</li>
-      <li>Sem custo extra para usar</li>
-    </ul>
+    </details>
   </div>
 </section>
 
@@ -1001,69 +593,103 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
         <li><span>Aplicativo Meu EncomendArt</span><span>6 meses de acesso</span></li>
         <li><span>Bônus 1: +30 modelos de Embalagens e Cartões Natalinos</span><span>para sempre</span></li>
         <li><span>Bônus 2: Figurinhas Natalinas para WhatsApp</span><span>para sempre</span></li>
-        <li><span>Bônus 3: Livro Fature Muito Mais no Natal (12 capítulos + 6 ferramentas interativas)</span><span>para sempre</span></li>
+        <li><span>Bônus 3: Livro Fature Muito Mais no Natal</span><span>para sempre</span></li>
       </ul>
-      <p class="sec-intro">Seis meses cobrem o Natal e as próximas datas fortes do artesanato: volta às aulas, Páscoa e Dia das Mães.</p>
-      <p class="pergunta">Artesã, quanto vale a paz de ver seus pedidos em ordem, sua produção fluindo, seu faturamento crescendo e o seu negócio prosperando?</p>
+      <details class="detalhe-bloco">
+        <summary>Ver os bônus por dentro</summary>
+        <div class="detalhe-corpo">
+          <div class="bonus-mini-grid">
+            <article class="bonus-item">
+              <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-embalagens.webp" alt="Embalagem natalina com laço vermelho e etiqueta" width="112" height="102"></div>
+              <div><h3>Embalagens e Cartões Natalinos</h3><p><strong>Mais de 30 modelos natalinos</strong> para lembrancinhas de todas as formas e tamanhos: rótulos, caixas, tags e cartões. É só imprimir em casa.</p></div>
+            </article>
+            <article class="bonus-item">
+              <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-figurinhas.webp" alt="Figurinha natalina para WhatsApp" width="106" height="94"></div>
+              <div><h3>Figurinhas Natalinas para WhatsApp</h3><p>Receba direto no WhatsApp e instale em <strong>2 cliques</strong> para deixar seu atendimento carinhoso e marcante.</p></div>
+            </article>
+            <article class="bonus-item">
+              <div class="thumb"><img loading="lazy" decoding="async" src="img/bonus-livro.webp" alt="Livro Digital Interativo Fature Muito Mais no Natal" width="122" height="90"></div>
+              <div><h3>Livro Digital Interativo: Fature Muito Mais no Natal</h3><p>12 capítulos práticos e bônus de Ano Novo com métodos simples para conquistar clientes e conversar melhor no WhatsApp.</p></div>
+            </article>
+          </div>
+          <div class="livro-mini">
+            <p><strong>Por dentro do Bônus 3:</strong> guia interativo que calcula, simula e gera mensagens ali mesmo no celular.</p>
+            <p class="livro-sub">6 ferramentas interativas</p>
+            <ul>
+              <li><b>Calculadora de preço:</b> pague o material, seu tempo e tenha lucro real</li>
+              <li><b>Gerador de mensagens:</b> textos prontos para WhatsApp e Instagram</li>
+              <li><b>Quiz do ateliê:</b> descubra sua fase e por onde começar</li>
+              <li><b>Combinador de ofertas:</b> seu produto + ocasião = ideia pronta para vender</li>
+              <li><b>Cronograma em ciclos de 7 dias:</b> metas com as datas-limite</li>
+              <li><b>Controle de metas:</b> simulador de faturamento e registro de pedidos</li>
+            </ul>
+            <p class="livro-sub">E ainda</p>
+            <ul>
+              <li>Escada de kits, gatilhos mentais e roteiro de vídeo de 3 cenas no celular</li>
+              <li>12 ideias para divulgar no bairro e como reativar clientes antigas</li>
+              <li>Bônus: como estender as vendas até o Ano Novo</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <p class="como-linha"><strong>Como funciona:</strong> Pagou → recebe o acesso no e-mail → cria a senha → usa no celular, sem baixar em loja virtual. Fácil de baixar, fácil de usar!</p>
     </div>
     <div class="etiqueta-wrap">
       <div class="adesivo"><img src="img/presente.webp" alt="" width="260" height="250" loading="lazy" decoding="async"></div>
       <div class="etiqueta">
         <div class="recado">
-          <img src="img/bella.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
-          <p>“Eu já senti a sua dor, a de talvez até pensar em desistir do artesanato por causa da desordem do dia a dia. Hoje sei o que é viver do próprio negócio, produzindo em casa, com tudo organizado e faturando muito mais do que antes. Por isso o valor é tão pequeno: quero que toda artesã possa sentir a paz de ver o seu negócio crescer sem se perder no caos.” <b>Bella</b></p>
+          <img src="img/bella.webp" alt="Bella, criadora do Meu EncomendArt" width="440" height="440" loading="lazy" decoding="async">
+          <p>“Eu já passei pelo caos de perder vendas por desordem. Quero que você tenha paz para produzir e faturar mais, por isso deixei esse valor tão acessível.” <b>Bella</b></p>
         </div>
         <span class="mao">Tudo isso por</span>
         <div class="preco"><small>R$</small><b>48</b><i>,90</i></div>
         <p class="pag">pagamento único</p>
-        <p class="conta"><strong>Menos de R$ 8,20 por mês por TUDO isso.</strong> São uns 27 centavos por dia para ter o ateliê em ordem.</p>
-        <a class="cta js-checkout" href="#oferta">
+        <p class="conta"><strong>Menos de R$ 8,20 por mês por tudo isso</strong> para organizar o ateliê no Natal e nas datas do ano.</p>
+        <div class="garantia-mini">
+          <strong>7 dias de garantia</strong>
+          Teste o aplicativo e os bônus com tranquilidade: dentro de 7 dias você conta com garantia total pela Cakto.
+        </div>
+        <a class="cta js-checkout cta-animado" href="#oferta">
           Quero organizar meu Natal
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <div class="cta-nota"><span>Pix ou cartão</span><span>Compra segura pela Cakto</span></div>
+        <div class="selo-seguro" role="note" aria-label="Selo de compra segura">
+          <span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.2-7 9.5-3.5-1.3-7-4.5-7-9.5V6l7-3z"/><path d="M9 12.2l2 2 4-4"/></svg></span>
+          <div class="ss-txt">
+            <strong>Compra 100% segura</strong>
+            <span>Pagamento processado pela Cakto · Pix ou cartão</span>
+            <span>Garantia de 7 dias pela Cakto</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== GARANTIA ===================== -->
-<section>
+<!-- ===================== FAQ ===================== -->
+<section class="faq-sec">
   <div class="wrap estreita">
-    <div class="garantia-box surge">
-      <div class="selo"><div><b>7</b><span>dias</span></div></div>
-      <div>
-        <h2>Risco zero: 7 dias de garantia</h2>
-        <p>Você tem 7 dias para conhecer o aplicativo e os bônus. Se sentir que não é para você, é só pedir o reembolso dentro desse prazo e devolvemos 100% do valor. É um direito seu, garantido pelo Código de Defesa do Consumidor.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== QUEM + FAQ ===================== -->
-<section class="quem">
-  <div class="wrap estreita">
-    <span class="eyebrow">A história por trás do aplicativo</span>
-    <div class="quem-top"><img src="img/bella.webp" alt="Bella, da Bela Arte Lucrativa" width="440" height="440" loading="lazy" decoding="async"><h2 class="sec-titulo">Ele nasceu de quem já perdeu noites de sono com pedidos atrasados</h2></div>
-    <div class="historia">
-      <p>A Bella empreende desde 2020. Quando a pandemia virou tudo de cabeça para baixo, ela precisou se reinventar. Vieram meses de prejuízo, dor de cabeça e caos pela falta de organização. Cansada de procurar uma solução que entendesse a sua rotina e o seu ritmo de trabalho, ela se juntou a uma amiga programadora da Thrive Soluções Digitais e, juntas, criaram do zero o <strong>aplicativo Meu EncomendArt</strong>.</p>
-      <p class="missao">O objetivo é um só: ajudar mais mulheres a unir o trabalho que amam com um faturamento de verdade, sem dor de cabeça e sem noites em claro apagando incêndio.</p>
-      <p>E o Mega Pacotão vai além do Natal: os bônus ajudam você a encantar e fidelizar clientes que voltam o ano inteiro, para que suas vendas não dependam só das datas comemorativas.</p>
-    </div>
-    <p class="assin">Bella, da @bela.artelucrativa</p>
-    <p class="slogan">Porque artesãs não guardam segredos entre si.</p>
-
-    <h2 class="sec-titulo" style="margin-top:48px">Perguntas frequentes</h2>
+    <h2 class="sec-titulo">Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>Preciso entender de tecnologia?</summary><p>Não. O aplicativo foi pensado para ser simples e intuitivo. Se você usa WhatsApp, consegue usar o Meu EncomendArt.</p></details>
       <details><summary>Funciona no celular? Preciso baixar em alguma loja?</summary><p>Funciona no celular e no computador, e você não precisa baixar nada em loja de aplicativos. No primeiro acesso, você salva um atalho na tela do celular e passa a abrir o aplicativo com um toque, sem ocupar a memória do aparelho e sem propaganda.</p></details>
-      <details><summary>Serve para o meu tipo de artesanato?</summary><p>Se você trabalha com encomendas, serve. Papelaria, caixas, cestas, crochê, amigurumi, tecido, resina, brindes, kits: o aplicativo organiza pedidos, clientes, prazos e pagamentos de qualquer nicho.</p></details>
+      <details><summary>Serve para o meu tipo de encomenda?</summary><p>Se você trabalha com pedidos sob encomenda, serve. Papelaria, MDF, cestas, festas, brindes, doces e confeitaria, crochê, costura e qualquer pessoa que trabalha com pedidos: o aplicativo organiza clientes, pedidos, prazos e pagamentos de qualquer ramo.</p></details>
       <details><summary>O aplicativo acessa minha conta do banco?</summary><p>Não. Você mesma registra os pagamentos recebidos. Nada de conectar banco ou cartão.</p></details>
       <details><summary>O que acontece depois dos 6 meses?</summary><p>O acesso ao aplicativo vale por 6 meses a partir da compra aprovada. Depois disso, fica tranquila: seu histórico de clientes e pedidos não se perde. E, se quiser continuar, você recebe um cupom especial para renovar por menos da metade do valor atual. Os bônus continuam seus para sempre.</p></details>
       <details><summary>Como recebo o acesso?</summary><p>Logo após a aprovação do pagamento, o acesso chega no e-mail usado na compra. No primeiro acesso, é só criar sua senha. No Pix, a aprovação costuma ser imediata.</p></details>
       <details><summary>E se eu precisar de ajuda?</summary><p>Você nunca fica sozinha. Tem suporte por e-mail e uma central de atendimento dentro do próprio aplicativo, onde você tira dúvidas, pede ajuda ou manda sugestões. Nossa equipe responde com carinho e agilidade, em no máximo 2 dias úteis.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro do prazo, recebe 100% do valor de volta.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu dentro do prazo, recebe 100% do valor de volta.</p></details>
     </div>
+  </div>
+</section>
+
+<!-- ===================== QUEM FEZ ===================== -->
+<section class="quem">
+  <div class="wrap estreita">
+    <span class="eyebrow">Quem fez</span>
+    <div class="quem-top"><img src="img/bella.webp" alt="Bella, da Bela Arte Lucrativa" width="440" height="440" loading="lazy" decoding="async"><h2 class="sec-titulo">Nasceu de quem já perdeu noites de sono com pedidos atrasados</h2></div>
+    <p class="historia-curta">A Bella empreende desde 2020 e conheceu de perto a dor da desorganização. Sem encontrar nada pensado para quem atende por encomenda, se juntou a uma programadora da Thrive Soluções Digitais para criar o <strong>Meu EncomendArt</strong>: simples para usar e feito para ajudar você a lucrar em paz.</p>
+    <p class="assin">Bella, da @bela.artelucrativa</p>
   </div>
 </section>
 
@@ -1072,12 +698,19 @@ footer{background:var(--perola);color:var(--texto-suave);font-size:13.5px;text-a
   <div class="wrap estreita">
     <img class="pacote" loading="lazy" decoding="async" src="img/presente.webp" alt="Presente embrulhado com laço xadrez e etiqueta de coração" width="260" height="250">
     <h2>Seu melhor Natal de vendas começa com o ateliê organizado</h2>
-    <p>Não deixe vendas escaparem por falta de organização. Quanto antes você começar, mais encomendas consegue aceitar com tranquilidade. Faltam <b class="js-dias">–</b> dias para o Natal.<span class="costura-wrap"><span class="costura">Ainda dá tempo!</span></span></p>
-    <a class="cta js-checkout" href="#oferta">
+    <p class="final-sub">Não deixe vendas escaparem por falta de organização. Faltam <b class="js-dias">–</b> dias para o Natal.<span class="costura-wrap"><span class="costura">Ainda dá tempo!</span></span></p>
+    <a class="cta js-checkout cta-animado" href="#oferta">
       Sim! Quero vender mais neste Natal
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <div class="cta-nota"><span>Pagamento único</span><span>Bônus para sempre</span><span>Garantia de 7 dias</span></div>
+    <div class="selo-seguro" role="note" aria-label="Selo de compra segura">
+      <span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.2-7 9.5-3.5-1.3-7-4.5-7-9.5V6l7-3z"/><path d="M9 12.2l2 2 4-4"/></svg></span>
+      <div class="ss-txt">
+        <strong>Compra 100% segura</strong>
+        <span>Pagamento processado pela Cakto · Pix ou cartão</span>
+        <span>Garantia de 7 dias pela Cakto</span>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -1168,19 +801,6 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
     });
   });
 
-  /* ---- calculadora de perdas ---- */
-  const fmt=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
-  const pq=document.getElementById('p-qtd'), pv=document.getElementById('p-val'), pe=document.getElementById('p-esc');
-  function perdas(){
-    const q=+pq.value, v=+pv.value, e=+pe.value, m=q*v*e/10;
-    document.getElementById('v-qtd').textContent=q;
-    document.getElementById('v-val').textContent=fmt(v);
-    document.getElementById('v-esc').textContent=e;
-    document.getElementById('r-mes').textContent=fmt(m);
-    document.getElementById('r-6m').textContent=fmt(m*6);
-  }
-  [pq,pv,pe].forEach(i=>i.addEventListener('input',perdas)); perdas();
-
   /* ---- contato ---- */
   if(/@/.test(EMAIL_SUPORTE)){ const c=document.getElementById('contato-email'); c.innerHTML=''; const l=document.createElement('a'); l.href='mailto:'+EMAIL_SUPORTE; l.textContent=EMAIL_SUPORTE; c.append(l); }
 
@@ -1216,9 +836,14 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
   let natal = new Date(hoje.getFullYear(), 11, 25);
   if(hoje > natal) natal = new Date(hoje.getFullYear()+1, 11, 25);
   const d = Math.round((natal - hoje)/86400000);
+  const wrapDias = document.getElementById('dias-wrap');
   const el = document.getElementById('dias'), txt = document.getElementById('dias-txt');
-  if(d === 0){ el.textContent = "Hoje"; txt.textContent = "é Natal!"; }
-  else { el.textContent = d; txt.textContent = d === 1 ? "dia para o Natal" : "dias para o Natal"; }
+  if(d === 0){ if(wrapDias) wrapDias.textContent = "Hoje é Natal!"; }
+  else {
+    if(el) el.textContent = d;
+    if(txt) txt.textContent = d === 1 ? "dia para o Natal" : "dias para o Natal";
+    if(wrapDias && wrapDias.firstChild) wrapDias.firstChild.nodeValue = d === 1 ? "Falta " : "Faltam ";
+  }
   document.querySelectorAll('.js-dias').forEach(x=>x.textContent = d);
 
   /* ---- dores: checklist ---- */
@@ -1226,47 +851,17 @@ if(/^\d{6,20}$/.test(PIXEL_ID)){
   const pb = document.getElementById('placar-barra'), pt = document.getElementById('placar-txt');
   const doresCta = document.getElementById('dores-cta');
   const msgs = ["Toque nos cartões acima",
-    "1 de 6. Já é um sinal de que dá para facilitar sua rotina.",
-    "2 de 6. O pacotão foi pensado exatamente para isso.",
-    "3 de 6. Seu ateliê está pedindo organização.",
-    "4 de 6. Você é exatamente quem o pacotão quer ajudar.",
-    "5 de 6. Respira: dá para resolver isso antes do Natal.",
-    "6 de 6. Este pacotão foi feito para você!"];
+    "1 de 5. Já é um sinal de que dá para facilitar sua rotina.",
+    "2 de 5. O pacotão foi pensado exatamente para isso.",
+    "3 de 5. Seu ateliê está pedindo organização.",
+    "4 de 5. Respira: dá para resolver isso antes do Natal.",
+    "5 de 5. Este pacotão foi feito para você!"];
   dores.forEach(b=>b.addEventListener('click',()=>{
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==="true" ? "false" : "true");
     const n = dores.filter(x=>x.getAttribute('aria-pressed')==="true").length;
-    pb.style.width = (n/6*100)+"%"; pt.textContent = msgs[n];
+    pb.style.width = (n/(dores.length || 5)*100)+"%"; pt.textContent = msgs[n] || msgs[msgs.length - 1];
     if(doresCta) doresCta.hidden = n < 2;
   }));
-
-  /* ---- demo do app ---- */
-  const etapas = [...document.querySelectorAll('#etapas span')];
-  const notif = document.getElementById('notif');
-  const btS = document.getElementById('bt-status'), btP = document.getElementById('bt-pagar');
-  const avisosEtapa = ["Arte aprovada pela cliente. Pode produzir!","Em produção: 80 caixinhas até 17/12.","Pronto! Entrega amanhã, 18/12, às 14h.","Entregue. Pedido concluído com sucesso!"];
-  let etapa = 1, pago = false;
-  function pinta(){
-    etapas.forEach((s,i)=>{ s.className = (i<etapa || etapa===3) ? "feito" : (i===etapa ? "atual" : ""); });
-  }
-  pinta();
-  btS.addEventListener('click',()=>{
-    if(etapa===3){
-      etapa = 0; pago = false; btP.disabled = false;
-      document.getElementById('d-recebido').textContent = "R$ 480,00";
-      const f = document.getElementById('d-falta'); f.textContent = "R$ 480,00"; f.classList.remove('zerou');
-      btS.textContent = "Avançar etapa";
-    } else etapa++;
-    notif.textContent = avisosEtapa[etapa];
-    if(etapa===2 && !pago) notif.textContent = "Pronto! Lembrete: cobrar R$ 480,00 na entrega.";
-    if(etapa===3) btS.textContent = "Recomeçar";
-    pinta();
-  });
-  btP.addEventListener('click',()=>{
-    if(pago) return; pago = true; btP.disabled = true;
-    document.getElementById('d-recebido').textContent = "R$ 960,00";
-    const f = document.getElementById('d-falta'); f.textContent = "R$ 0,00"; f.classList.add('zerou');
-    notif.textContent = "Saldo registrado. Pedido 100% pago!";
-  });
 
   /* ---- barra fixa aparece depois do botão principal ---- */
   const barra = document.getElementById('barra'), heroCta = document.getElementById('cta-hero');
