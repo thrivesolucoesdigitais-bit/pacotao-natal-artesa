@@ -971,5 +971,54 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 
+<!-- ===== Teste: WhatsApp tira-dúvidas ===== -->
+<style>
+  #wpp-duvidas{position:fixed;right:14px;bottom:88px;z-index:9999;display:flex;align-items:center;gap:8px;
+    background:#1f8f4e;color:#fff;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding:11px 16px 11px 13px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  #wpp-duvidas svg{width:22px;height:22px;flex:none}
+  #wpp-duvidas small{display:block;font-weight:500;font-size:11.5px;opacity:.9}
+  .wpp-faq{display:block;margin:18px auto 0;max-width:520px;text-align:center;font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wpp-faq a{color:#1f8f4e;font-weight:700}
+  @media (min-width:900px){#wpp-duvidas{bottom:24px;right:24px}}
+</style>
+<a id="wpp-duvidas" target="_blank" rel="noopener"
+   href="https://wa.me/5583991013829?text=Oi!%20Vi%20o%20aplicativo%20Meu%20EncomendArt%20e%20tenho%20uma%20d%C3%BAvida."
+   aria-label="Tirar dúvidas pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/>
+    <path d="M8.5 11h7M8.5 14h4.5"/>
+  </svg>
+  <span>Tire suas dúvidas<small>no WhatsApp</small></span>
+</a>
+<script>
+(function(){
+  function marca(origem){ try{ if(window.clarity){ clarity('event','clique_whatsapp_'+origem); } }catch(e){} }
+  var b=document.getElementById('wpp-duvidas');
+  if(b){ b.addEventListener('click',function(){ marca('botao'); }); }
+  function ajusta(){
+    if(!b) return;
+    var base = innerWidth>=900 ? 24 : 88, ck=document.getElementById('cookies');
+    if(ck && ck.offsetHeight>0 && getComputedStyle(ck).display!=='none' && getComputedStyle(ck).visibility!=='hidden'){
+      var topo=ck.getBoundingClientRect().top;
+      if(topo < innerHeight){ base=Math.max(base, innerHeight-topo+10); }
+    }
+    b.style.bottom=base+'px';
+  }
+  ajusta(); setInterval(ajusta,700); addEventListener('resize',ajusta);
+  try{
+    var ult=[].slice.call(document.querySelectorAll('summary')).filter(function(s){return /E se eu n[aã]o gostar/i.test(s.textContent)})[0];
+    var bloco=ult && (ult.closest('details')||ult).parentElement;
+    if(bloco){
+      var p=document.createElement('p'); p.className='wpp-faq';
+      p.innerHTML='Não achou sua dúvida? <a target="_blank" rel="noopener" href="'+b.href+'">Fale com o suporte no WhatsApp</a>';
+      bloco.appendChild(p);
+      p.querySelector('a').addEventListener('click',function(){ marca('faq'); });
+    }
+  }catch(e){}
+})();
+</script>
+<!-- ===== fim do teste WhatsApp ===== -->
+
 </body>
 </html>
