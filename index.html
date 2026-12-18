@@ -156,9 +156,26 @@ section{padding-block:48px;position:relative}
 .detalhe-corpo{padding:6px 0 18px}
 .naoebook-nota{margin-top:16px;background:var(--malva-clara);border-radius:14px;padding:12px 14px;font-size:15.5px;color:var(--grafite)}
 .naoebook-nota strong{color:var(--ameixa)}
+.funcoes-topo-wrap{max-width:780px;margin:18px auto 0;padding-inline:16px}
+.detalhe-bloco.funcoes-destaque{margin-top:0;border-width:2px;border-radius:18px;padding:4px 18px;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.detalhe-bloco.funcoes-destaque:not([open]){background:linear-gradient(135deg,var(--natal),#9E2438);border-color:var(--luz);animation:funcoesPisca 1.2s ease-in-out infinite}
+.detalhe-bloco.funcoes-destaque:not([open]) summary{color:#fff;font-size:18px;font-weight:700;min-height:54px;gap:10px;padding:14px 44px 14px 6px}
+.detalhe-bloco.funcoes-destaque:not([open]) summary::after{background:var(--luz);color:var(--grafite);font-weight:900}
+.detalhe-bloco.funcoes-destaque:not([open]) .fd-ic{display:inline-flex;font-size:19px;line-height:1;animation:funcoesBrilho 1.2s ease-in-out infinite}
+.detalhe-bloco.funcoes-destaque[open]{animation:none;background:var(--papel);border-color:var(--natal);box-shadow:var(--sombra)}
+.detalhe-bloco.funcoes-destaque[open] summary{color:var(--natal);font-size:18px;font-weight:700;min-height:54px;gap:10px;padding:14px 44px 14px 6px}
+.detalhe-bloco.funcoes-destaque[open] summary::after{background:var(--malva-clara);color:var(--natal)}
+@keyframes funcoesPisca{
+  0%,100%{transform:scale(1);border-color:var(--luz);box-shadow:0 0 0 0 rgba(244,204,122,.75),0 10px 24px -10px rgba(194,56,74,.75)}
+  50%{transform:scale(1.02);border-color:#FFF5D6;box-shadow:0 0 0 8px rgba(244,204,122,0),0 14px 32px -6px rgba(194,56,74,.95),0 0 18px rgba(244,204,122,.65)}
+}
+@keyframes funcoesBrilho{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.55;transform:scale(1.18)}
+}
 
 /* ---------- NICHOS ---------- */
-.nichos-tit{margin-top:0;font-weight:800;color:var(--ameixa);text-align:center;font-size:16px;padding-inline:16px}
+.nichos-tit{max-width:740px;margin:0 auto;font-weight:800;color:var(--ameixa);text-align:center;font-size:16px;line-height:1.35;padding-inline:16px}
 .faixa{margin-top:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .faixa-trilho{display:flex;gap:10px;width:max-content;animation:desliza 32s linear infinite}
 .faixa:hover .faixa-trilho{animation-play-state:paused}
@@ -374,6 +391,7 @@ footer p{margin-top:6px}
   .cta-garantia{margin-top:8px;justify-content:center;font-size:12.5px;gap:4px 6px}
   .hero-respostas{margin-top:9px;gap:5px}
   .hero-respostas li{font-size:13.5px;line-height:1.32}
+  .detalhe-bloco.funcoes-destaque summary{font-size:16.5px;line-height:1.25}
   .vitrine .cta,.final .cta,.vitrine-resumo .cta,.dores-cta .cta,.oferta .cta{width:100%;max-width:440px;font-size:16.5px;padding:14px 18px;min-height:50px;text-align:center}
   .vitrine-resumo,.dores-cta{flex-direction:column;align-items:stretch;padding:16px;text-align:center}
   .gal-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
@@ -494,7 +512,7 @@ footer p{margin-top:6px}
 
 <!-- ===================== NICHOS ===================== -->
 <section class="nichos-topo">
-  <p class="nichos-tit">Feito para você que cansou da agenda de papel confusa e a rotina desorganizada</p>
+  <p class="nichos-tit">Feito para você que quer mais organização, controle das encomendas e tranquilidade para fazer seu ateliê crescer de verdade em 2027</p>
   <div class="faixa" aria-label="Nichos atendidos: papelaria personalizada, caixa cartonada, cesta de café, confeitaria, doces personalizados, crochê, amigurumi, tecido e costura, resina, brindes corporativos, kits e lembrancinhas, velas, topos e festas, macramê, convites, mesa posta, sacolinhas decoradas, vasos, plaquinhas, buquês, MDF e muito mais">
     <div class="faixa-trilho" aria-hidden="true">
       <span>Papelaria personalizada</span><span>Caixa cartonada</span><span>Cesta de café</span><span>Confeitaria</span><span>Doces personalizados</span><span>Crochê</span><span>Amigurumi</span><span>Tecido e costura</span><span>Resina</span><span>Brindes corporativos</span><span>Kits e lembrancinhas</span><span>Velas</span><span>Topos e festas</span><span>Macramê</span><span>Convites</span><span>Mesa posta</span><span>Sacolinhas decoradas</span><span>Vasos</span><span>Plaquinhas</span><span>Buquês</span><span>MDF</span><span>E muito mais</span>
@@ -502,6 +520,22 @@ footer p{margin-top:6px}
     </div>
   </div>
   <p class="nichos-sub">Ajuda na rotina de quem atende sob encomenda, seja qual for o seu ramo.</p>
+  <div class="funcoes-topo-wrap">
+    <details class="detalhe-bloco funcoes-destaque">
+      <summary><span class="fd-ic" aria-hidden="true">✨</span><span>Ver todas as funções do aplicativo</span></summary>
+      <div class="detalhe-corpo">
+        <ul class="recursos">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><div><strong>Cadastro de clientes</strong><span>Nome, WhatsApp, preferências e histórico completo de cada cliente para oferecer de novo.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></span><div><strong>Status de cada pedido</strong><span>Veja com clareza em qual etapa está cada encomenda e qual é o próximo passo.</span>
+            <div class="status-chips" aria-label="Exemplos de status"><i class="s1">Aguardando arte</i><i class="s2">Arte aprovada</i><i class="s3">Em produção</i><i class="s4">Falta o restante do pagamento</i><i class="s5">Pronto para entrega</i></div></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><strong>Prazos e entregas</strong><span>Visualize as entregas do dia, da semana e do mês para nunca passar aperto na véspera.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Custo, lucro e financeiro</strong><span>Sinal, saldo, o que falta receber, custo de material e lucro real. Você registra os valores; não acessa conta bancária.</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span><div><strong>Uma palavra de fé todo dia</strong><span>Ao abrir o aplicativo, uma mensagem bíblica de incentivo para começar o trabalho com ânimo.</span></div></li>
+        </ul>
+        <p class="naoebook-nota"><strong>Não é e-book nem planilha com fórmulas.</strong> É um aplicativo completo na palma da mão, simples de usar desde o primeiro toque.</p>
+      </div>
+    </details>
+  </div>
 </section>
 
 <!-- ===================== DORES ===================== -->
@@ -566,20 +600,6 @@ footer p{margin-top:6px}
       </article>
     </div>
     <p class="perfis-linha surge"><strong>Se você está:</strong> Começando agora · ou Tem muitas clientes · ou Tem Pedidos grandes · ou quer escalar o seu negócio, não importa. O aplicativo serve para o momento que você está hoje no seu trabalho.</p>
-    <details class="detalhe-bloco">
-      <summary>Ver todas as funções do app</summary>
-      <div class="detalhe-corpo">
-        <ul class="recursos">
-          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><div><strong>Cadastro de clientes</strong><span>Nome, WhatsApp, preferências e histórico completo de cada cliente para oferecer de novo.</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12h8M8 16h5"/></svg></span><div><strong>Status de cada pedido</strong><span>Veja com clareza em qual etapa está cada encomenda e qual é o próximo passo.</span>
-            <div class="status-chips" aria-label="Exemplos de status"><i class="s1">Aguardando arte</i><i class="s2">Arte aprovada</i><i class="s3">Em produção</i><i class="s4">Falta o restante do pagamento</i><i class="s5">Pronto para entrega</i></div></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><strong>Prazos e entregas</strong><span>Visualize as entregas do dia, da semana e do mês para nunca passar aperto na véspera.</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>Custo, lucro e financeiro</strong><span>Sinal, saldo, o que falta receber, custo de material e lucro real. Você registra os valores; não acessa conta bancária.</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/></svg></span><div><strong>Uma palavra de fé todo dia</strong><span>Ao abrir o aplicativo, uma mensagem bíblica de incentivo para começar o trabalho com ânimo.</span></div></li>
-        </ul>
-        <p class="naoebook-nota"><strong>Não é e-book nem planilha com fórmulas.</strong> É um aplicativo completo na palma da mão, simples de usar desde o primeiro toque.</p>
-      </div>
-    </details>
   </div>
 </section>
 
